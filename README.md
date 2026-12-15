@@ -1,133 +1,220 @@
-# Sanjay Kumar — Networking Portfolio
+<div align="center">
 
-A premium, cinematic single-page portfolio for **Sanjay Kumar** — Network Engineer
-(NOC · Routing & Switching · Network Troubleshooting), built with React, Vite and
-Framer Motion. Networking is the primary identity; cybersecurity appears only as a
-supporting skill area.
+# 🌐 Sanjay Kumar — Networking Portfolio
 
-> **Status:** published at **https://github.com/Myprivate14/sanjayportfolio** —
-> redesigned, built, tested (67/67 automated interaction & layout checks) and
-> security-audited before push.
+**A premium, cinematic, networking-first portfolio — built to feel technical without the clutter.**
 
-## Tech stack
+[![Live Website](https://img.shields.io/badge/🌐_Live-Website-0a8fb0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
+[![CI Deploy](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
+[![Tests](https://img.shields.io/badge/Tests-85%2F85-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
 
-- React 18 + Vite 5 (JavaScript)
-- Framer Motion (entrance, scroll-reveal, hover and filter animations)
-- Hand-built SVG network topology (hero background) — no Three.js, no WebGL needed
-- Pure CSS design system (deep navy / electric cyan), Google Fonts (Inter, Space Grotesk, JetBrains Mono)
-- No backend, no paid APIs, no tracking scripts
+<br/>
 
-## Quick start
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2019-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![CSS3](https://img.shields.io/badge/CSS3-Design_System-1572B6?style=flat-square&logo=css3&logoColor=white)](#-tech-stack)
+
+<br/>
+
+<em>“Cinematic but professional · minimal but visually rich · animated but not distracting.”</em>
+
+</div>
+
+---
+
+## 📑 Table of Contents
+
+- [✨ Highlights](#-highlights)
+- [🧩 Website Sections](#-website-sections)
+- [🛠 Tech Stack](#-tech-stack)
+- [▶️ Quick Start](#️-quick-start)
+- [📁 Project Structure](#-project-structure)
+- [✏️ Editing Content](#️-editing-content)
+- [✅ Testing](#-testing)
+- [🔒 Security](#-security)
+- [🚀 Deployment](#-deployment)
+- [📌 Pending Items](#-pending-items)
+- [📬 Contact](#-contact)
+
+---
+
+## ✨ Highlights
+
+| Feature | What it does |
+| --- | --- |
+| 🫧 **Floating capsule nav** | Glass pill with a single `layoutId` sliding indicator, scroll-spy tracking and smooth scrolling — never two active items |
+| ⌨️ **Typewriter identity** | `Network Engineer → Cyber Security Analyst → Researcher → Programmer` types forward, holds, deletes backwards, loops |
+| 📜 **Torn shield corner** | Hero top-left shows a ripped-paper reveal of a shield graphic with the **SK** monogram — jagged on every edge |
+| 🌗 **Light / dark theme** | Sun toggle in the navbar, full light palette, choice persisted in `localStorage`, no flash on reload |
+| ✨ **Cursor spotlight cards** | `requestAnimationFrame`-throttled cyan glow follows the pointer across project cards (off for touch) |
+| 🔬 **Honest research section** | Editorial layout for publications with configurable status — nothing faked, pending fields stay pending |
+| 🧪 **85 automated checks** | Playwright suite covering navigation, modal, filters, themes, accessibility and 3 viewports |
+| ♿ **Accessible by default** | Keyboard focus rings, reduced-motion fallbacks, ARIA labels, skip link, no hover-only content |
+
+---
+
+## 🧩 Website Sections
+
+| # | Section | Notes |
+| :-: | --- | --- |
+| 01 | 🏠 Home | Name capsule, greeting, typewriter roles, 3 actions |
+| 02 | 👤 About | Two-column: introduction + education / focus facts |
+| 03 | 🛠 Skills | Easy-to-scan categories, no fake percentages |
+| 04 | 🔌 Networking Projects | **Primary** — 4 GNS3 projects, 2-column spotlight cards |
+| 05 | 🛡 Cybersecurity Projects | Secondary — 2 lab projects |
+| 06 | 🧪 Hands-on Labs | 12 consolidated labs, honest statuses, category filters |
+| 07 | 🔬 Research & Publications | 2 completed papers + 1 ongoing OSINT research |
+| 08 | 🎓 Academic Projects | B.Tech coursework projects |
+| 09 | 🧑‍💼 Training | Tungabhadra Networks — 45 days |
+| 10 | 🤝 Volunteer | Cybercrime Research & Awareness Volunteer (Jan–Aug 2026) |
+| 11 | 🏅 Certifications | 6 entries, links render only when verified |
+| 12 | ✉️ Contact | Email, copy-to-clipboard, GitHub, LinkedIn |
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| UI framework | **React 18** | Component model fits the section-based architecture |
+| Build | **Vite 5** | Instant dev server, fast production builds (~2.2 s) |
+| Language | **JavaScript (ES2019)** | No unnecessary toolchain |
+| Animation | **Framer Motion 11** | `layoutId` nav indicator, reveals, modal transitions |
+| Styling | **Hand-written CSS** | Design tokens + light theme, zero CSS-framework weight |
+| Topology art | **Inline SVG + CSS** | No Three.js, no WebGL — smooth on low-end devices |
+| CI/CD | **GitHub Actions** | Builds `dist/` and deploys to Pages on every push |
+
+---
+
+## ▶️ Quick Start
 
 ```bash
+git clone https://github.com/Myprivate14/sanjayportfolio.git
+cd sanjayportfolio
 npm install
-npm run dev       # local dev server
-npm run build     # production build → dist/
-npm run preview   # serve the production build locally
-python3 tests/interaction_test.py   # 46 automated checks (needs dev server + Playwright)
+npm run dev       # http://localhost:5173
+npm run build     # production bundle → dist/
+python3 tests/interaction_test.py   # 85-check suite (dev server must run)
 ```
 
-## Project structure
+---
+
+## 📁 Project Structure
 
 ```
-index.html                 Entry page (fonts, meta, noscript fallback)
-public/favicon.svg         Favicon
-src/
-  main.jsx                 App bootstrap + global styles
-  App.jsx                  Section composition + project modal state
-  data/                    ← ALL content lives here (edit these)
-    site.js                Profile, contact (single source for email), navigation
-    projects.js            Networking / cybersecurity / academic projects
-    labs.js                12 consolidated labs with honest statuses
-    publications.js        Research & Publications (pending fields until confirmed)
-    skills.js              Skill categories
-    experience.js          Training, volunteer work, certifications
-  components/              UI components (Navbar, Hero, sections, modal, icons…)
-  styles/                  base.css (tokens/primitives), components.css
-  lib/rand.js              Deterministic seeded random for stable topology art
+sanjayportfolio/
+├── .github/workflows/deploy.yml   # build + GitHub Pages deploy
+├── index.html                     # meta, fonts, no-flash theme script
+├── src/
+│   ├── components/                # Navbar, Hero, sections, modal, icons
+│   ├── data/                      # ← ALL content lives here (edit these)
+│   │   ├── site.js                #    profile, email, navigation
+│   │   ├── projects.js            #    networking / cyber / academic
+│   │   ├── labs.js                #    12 labs + honest statuses
+│   │   ├── publications.js        #    research entries, pending fields
+│   │   ├── skills.js              #    skill groups
+│   │   └── experience.js          #    training, volunteer, certifications
+│   ├── assets/shield.webp         # torn-corner artwork (60 KB)
+│   ├── styles/                    # tokens + component CSS, light theme
+│   └── lib/rand.js                # seeded randomness for topology art
+└── tests/interaction_test.py      # Playwright end-to-end checks
 ```
 
-## Editing content
+---
 
-- **Projects:** add/modify entries in `src/data/projects.js`. Keep `repo.url` as
-  `null` until a real repository exists — the UI shows an honest "pending" state.
-- **Labs:** edit `src/data/labs.js` (12 consolidated entries). Each lab has
-  exactly one status: `completed` / `practising` / `planned`.
-- **Research & Publications:** edit `src/data/publications.js`. Fields left as
-  `null` render as honest "pending confirmation" states — never invent venues,
-  DOIs, dates or acceptance status.
-- **Contact email:** change it once in `src/data/site.js` (`profile.email`) —
-  contact, copy-email, mailto and footer all read from there.
-- **Resume:** when the final PDF resume exists, add it under `public/` and flip
-  `resume.available` to `true` with the file path in `src/data/site.js`. The
-  Download Resume button stays disabled until then — by design.
-- **Certifications:** add verified URLs in `src/data/experience.js`. Links are
-  rendered only when a URL is present.
+## ✏️ Editing Content
 
-## Accessibility & performance
+| I want to change… | Edit this file |
+| --- | --- |
+| Email, name, nav labels | `src/data/site.js` |
+| Project cards, points, technologies | `src/data/projects.js` |
+| Labs, statuses, filters | `src/data/labs.js` |
+| Publications & research status | `src/data/publications.js` |
+| Training / volunteer / certifications | `src/data/experience.js` |
+| Skill categories | `src/data/skills.js` |
+| Theme colours / design tokens | `src/styles/base.css` |
 
-- Semantic HTML, skip-to-content link, keyboard-operable nav and modal,
-  `prefers-reduced-motion` support (topology packets and pulses removed),
-  focus-visible styles, `scroll-behavior` disabled under reduced motion.
+> 💡 **One rule:** personal info never gets scattered across components — the data files are the single source of truth.
 
-## Security notes
+---
 
-- No secrets, tokens or credentials anywhere in the codebase (`.env.example` is
-  intentionally empty of values; `.env` files are git-ignored).
-- All external links use HTTPS and `rel="noopener noreferrer"`.
-- No third-party scripts or trackers; fonts are the only external resource.
-- Placeholder links (resume, repos, certificate URLs) are disabled, not fake.
+## ✅ Testing
 
-## Security audit (pre-publication)
-
-- No secrets, tokens, API keys or credentials anywhere in the codebase.
-- `.env` / `.env.*` are git-ignored; only the empty `.env.example` ships.
-- All external links use HTTPS (`rel="noopener noreferrer"` on target links).
-- No third-party scripts, analytics or trackers; fonts are the only external resource.
-- Staged-content secret scan: clean. `dist/`, `node_modules/`, screenshots and
-  browser caches are git-ignored and excluded from the commit.
-- `npm audit`: 2 advisories in the **dev-only** toolchain (esbuild dev-server
-  issue, GHSA-67mh-4wv8-2f99). It does not affect the static `dist/` output.
-  The only fix is a Vite major upgrade (breaking change) — deliberately not
-  forced; revisit when upgrading Vite.
-
-## Publishing to GitHub
-
-Repo: **https://github.com/Myprivate14/sanjayportfolio** under account
-`Myprivate14`. Branch `main`.
-
-**Option A — push an existing clone (web UI + terminal):**
-
-1. Create the empty repo: <https://github.com/new> → name
-   `sanjay-kumar-portfolio` → **Public** → do **not** initialize with README,
-   .gitignore or license (the local repo already has commits).
-2. (Already done — recorded here for reference) Export this workspace from
-   Arena to your machine, then:
+[![Tests](https://img.shields.io/badge/Checks-85%2F85-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#-testing)
+[![Build](https://img.shields.io/badge/Production_Build-Passing-brightgreen?style=flat-square&logo=vite&logoColor=white)](#-testing)
 
 ```bash
-cd <exported-folder>
-git init            # skip if the .git folder survived the export
-git add -A && git commit -m "Portfolio: networking-first redesign"
-git branch -M main
-git remote add origin https://github.com/Myprivate14/sanjay-kumar-portfolio.git
-git push -u origin main
+python3 tests/interaction_test.py
 ```
 
-When Git asks for credentials on HTTPS, use a Personal Access Token
-(<https://github.com/settings/tokens> — fine-grained, Contents: Read & write)
-as the password. GitHub no longer accepts account passwords for git.
+| Coverage area | Examples |
+| --- | --- |
+| Navigation | Sliding indicator, scroll-spy, mobile menu, active-item uniqueness |
+| Interactions | Spotlight on/off, View Details → modal, Escape closes, keyboard focus |
+| Sections | Lab filters (12 total), research badges, section order 01–12 |
+| Theming | Dark → light → dark, token swap, `localStorage` persistence |
+| Responsive | 1440 / 820 / 390 px — zero horizontal overflow, cards stack, modal fits |
+| Content | New email present, old email absent, volunteer & research text verbatim |
 
-**Option B — GitHub CLI (one command from an authenticated terminal):**
+---
 
-```bash
-gh repo create sanjay-kumar-portfolio --public --source=. --remote=origin --push
-```
+## 🔒 Security
 
-## Deployment (GitHub Pages — automated)
+- 🚫 **No secrets, tokens or credentials** anywhere in the codebase — scanned pre-push
+- 📦 `.env*` git-ignored; only the empty `.env.example` ships
+- 🔗 All external links **HTTPS** with `rel="noopener noreferrer"`
+- 🚫 No third-party scripts, analytics or trackers — fonts are the only external resource
+- 🙈 Screenshots, uploads and build output are git-ignored
+- ⚠️ `npm audit`: dev-only esbuild advisory (dev server) — does **not** affect the static site
 
-A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the project
-and deploys `dist/` to GitHub Pages on every push to `main`.
+---
 
-One-time setup: **Settings → Pages → Source: GitHub Actions**. The site then
-goes live at `https://myprivate14.github.io/sanjayportfolio/` (relative
-`base: './'` makes the project sub-path work out of the box).
+## 🚀 Deployment
+
+Every push to `main` triggers **GitHub Actions** → `npm ci` → `npm run build` → deploy `dist/` to Pages.
+
+| | |
+| --- | --- |
+| 🌐 Live | **https://myprivate14.github.io/sanjayportfolio/** |
+| ⚙️ Workflow | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) |
+| 📄 Settings | Pages → Source: **GitHub Actions** (already configured) |
+
+<div align="center">
+
+![GitHub stats](https://github-readme-stats.vercel.app/api?username=Myprivate14&show_icons=true&theme=transparent&hide_border=true&title_color=0a8fb0&icon_color=0a8fb0&ring_color=0a8fb0)
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Myprivate14&layout=compact&theme=transparent&hide_border=true&title_color=0a8fb0)
+
+</div>
+
+---
+
+## 📌 Pending Items
+
+Honest placeholders — rendered only when real data exists:
+
+| Item | Status |
+| --- | --- |
+| 📄 Resume PDF | Button disabled until the final file is added |
+| 🖼 Real GNS3 topology screenshots | `image` field is `null` — drop in a path to replace placeholders |
+| 📑 Paper PDFs / DOI / venue | Publications show *pending* states until confirmed |
+| 🔗 Certificate credential URLs | Links appear only when verified |
+| 🔗 GitHub repo links per project | Shown only when a real repository exists |
+
+---
+
+## 📬 Contact
+
+<div align="center">
+
+[![Email](https://img.shields.io/badge/Email-sanjaykumartummala%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sanjaykumartummala@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-sanjaykumarcs-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sanjaykumarcs/)
+[![GitHub](https://img.shields.io/badge/GitHub-Myprivate14-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Myprivate14)
+
+**Open to Network Engineer · NOC · Network Support · IT Infrastructure roles**
+
+<sub>Built with React, Vite & Framer Motion — designed, tested and deployed from source.</sub>
+
+</div>
