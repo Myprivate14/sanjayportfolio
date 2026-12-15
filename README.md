@@ -123,10 +123,11 @@ as the password. GitHub no longer accepts account passwords for git.
 gh repo create sanjay-kumar-portfolio --public --source=. --remote=origin --push
 ```
 
-## Deployment
+## Deployment (GitHub Pages — automated)
 
-The Vite config uses a relative `base: './'`, so GitHub Pages project sites
-(`https://Myprivate14.github.io/sanjay-kumar-portfolio/`) work out of the box:
-Settings → Pages → Deploy from branch → `main` / root. Netlify and Vercel also
-work by pointing them at the repo with build command `npm run build` and
-publish directory `dist`.
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the project
+and deploys `dist/` to GitHub Pages on every push to `main`.
+
+One-time setup: **Settings → Pages → Source: GitHub Actions**. The site then
+goes live at `https://myprivate14.github.io/sanjayportfolio/` (relative
+`base: './'` makes the project sub-path work out of the box).
