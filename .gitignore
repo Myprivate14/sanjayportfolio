@@ -36,3 +36,9 @@ check-*.png
 
 # Playwright browser cache
 .cache/
+
+# Session artifacts — screenshots, uploads, scratch files
+round*-*.png
+final*-*.png
+check-*.png
+uploads/

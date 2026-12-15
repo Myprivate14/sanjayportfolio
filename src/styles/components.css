@@ -316,7 +316,7 @@
 
 .hero-title {
   margin-top: 1.4rem;
-  font-size: clamp(2.7rem, 6.5vw, 4.6rem);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
   font-weight: 700;
 }
 
@@ -1824,4 +1824,397 @@ a.repo-link:hover {
   color: #ffd98a;
   border-color: rgba(242, 181, 68, 0.42);
   background: rgba(242, 181, 68, 0.08);
+}
+
+
+/* ===========================================================================
+   ROUND-3 — hero greeting, theme toggle, light-theme component overrides
+   =========================================================================== */
+
+.hero-greeting {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  margin-top: 0.55rem;
+}
+
+/* Theme toggle (sun in dark mode, moon in light mode) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(95, 141, 240, 0.07);
+  color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease,
+    transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: rgba(56, 225, 255, 0.5);
+  color: var(--cyan);
+  background: rgba(56, 225, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* --- Light theme: hardcoded dark values overridden per component --------- */
+
+html[data-theme='light'] .nav-shell {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(23, 48, 86, 0.14);
+  box-shadow: 0 12px 34px rgba(25, 45, 80, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme='light'] .nav-scrolled .nav-shell {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(23, 48, 86, 0.2);
+}
+
+html[data-theme='light'] .brand {
+  background: rgba(10, 143, 176, 0.06);
+  border-color: rgba(23, 48, 86, 0.16);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .brand:hover {
+  border-color: rgba(10, 143, 176, 0.5);
+  background: rgba(10, 143, 176, 0.1);
+}
+
+html[data-theme='light'] .nav-link.active {
+  color: #07637d;
+}
+
+html[data-theme='light'] .nav-active-pill {
+  background: linear-gradient(180deg, rgba(10, 143, 176, 0.14), rgba(47, 95, 208, 0.1));
+  border-color: rgba(10, 143, 176, 0.45);
+  box-shadow: 0 0 14px rgba(10, 143, 176, 0.14), inset 0 0 10px rgba(10, 143, 176, 0.07);
+}
+
+html[data-theme='light'] .nav-burger {
+  background: rgba(10, 143, 176, 0.05);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .theme-toggle {
+  background: rgba(10, 143, 176, 0.06);
+  border-color: rgba(23, 48, 86, 0.16);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .theme-toggle:hover {
+  border-color: rgba(10, 143, 176, 0.55);
+  color: #07637d;
+  background: rgba(10, 143, 176, 0.1);
+}
+
+html[data-theme='light'] .mobile-menu {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(23, 48, 86, 0.14);
+  box-shadow: 0 24px 60px rgba(25, 45, 80, 0.18);
+}
+
+html[data-theme='light'] .mobile-link {
+  color: var(--body-c);
+}
+
+html[data-theme='light'] .mobile-link:hover {
+  color: var(--ink);
+  background: rgba(47, 95, 208, 0.06);
+}
+
+html[data-theme='light'] .mobile-link.active {
+  color: #07637d;
+  background: rgba(10, 143, 176, 0.08);
+  border-color: rgba(10, 143, 176, 0.4);
+}
+
+html[data-theme='light'] .section-alt {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 70%);
+}
+
+html[data-theme='light'] .hero-vignette {
+  background:
+    radial-gradient(900px 520px at 72% 20%, rgba(47, 95, 208, 0.1), transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 34%, rgba(238, 243, 249, 0.8) 94%);
+}
+
+html[data-theme='light'] .topo .link {
+  stroke: rgba(40, 84, 150, 0.22);
+}
+
+html[data-theme='light'] .topo .link.backbone {
+  stroke: rgba(10, 143, 176, 0.4);
+}
+
+html[data-theme='light'] .topo .core {
+  fill: #5d7fae;
+}
+
+html[data-theme='light'] .topo .halo {
+  fill: rgba(10, 143, 176, 0.12);
+}
+
+html[data-theme='light'] .hero-role {
+  color: #0a7ea0;
+}
+
+html[data-theme='light'] .hero-name-capsule {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 248, 253, 0.75));
+  border-color: rgba(10, 143, 176, 0.42);
+  box-shadow: 0 0 36px rgba(10, 143, 176, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 22px rgba(10, 143, 176, 0.05);
+}
+
+html[data-theme='light'] .about-note {
+  color: #07637d;
+  background: rgba(10, 143, 176, 0.06);
+  border-color: rgba(10, 143, 176, 0.32);
+}
+
+html[data-theme='light'] .about-fact {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme='light'] .about-fact:hover {
+  border-color: rgba(10, 143, 176, 0.45);
+}
+
+html[data-theme='light'] .about-fact-icon {
+  background: rgba(10, 143, 176, 0.07);
+  border-color: rgba(10, 143, 176, 0.32);
+  color: #07637d;
+}
+
+html[data-theme='light'] .xp-icon {
+  background: rgba(10, 143, 176, 0.06);
+  border-color: rgba(10, 143, 176, 0.3);
+  color: #07637d;
+}
+
+html[data-theme='light'] .xp-icon.muted {
+  color: #4a628f;
+  background: rgba(47, 95, 208, 0.06);
+  border-color: rgba(47, 95, 208, 0.3);
+}
+
+html[data-theme='light'] .point-list li::before,
+html[data-theme='light'] .publication-points li::before {
+  background: var(--cyan);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .btn-chip {
+  color: #33497a;
+  background: rgba(47, 95, 208, 0.06);
+  border-color: rgba(23, 48, 86, 0.16);
+}
+
+html[data-theme='light'] .btn-chip:hover {
+  color: #054e64;
+  border-color: rgba(10, 143, 176, 0.55);
+  background: rgba(10, 143, 176, 0.09);
+  box-shadow: 0 4px 14px rgba(10, 143, 176, 0.14);
+}
+
+html[data-theme='light'] .view-details-btn {
+  color: #07637d;
+  border-color: rgba(10, 143, 176, 0.45);
+  background: rgba(10, 143, 176, 0.06);
+}
+
+html[data-theme='light'] .view-details-btn:hover {
+  color: #04465a;
+  background: rgba(10, 143, 176, 0.13);
+  border-color: rgba(10, 143, 176, 0.7);
+  box-shadow: 0 0 18px rgba(10, 143, 176, 0.16);
+}
+
+html[data-theme='light'] .project-card.spotlight:hover,
+html[data-theme='light'] .project-card.spotlight:focus-within {
+  border-color: rgba(10, 143, 176, 0.5);
+  box-shadow: var(--shadow-card), 0 0 30px rgba(10, 143, 176, 0.12);
+}
+
+html[data-theme='light'] .filter-chip.active {
+  color: #07637d;
+  border-color: rgba(10, 143, 176, 0.5);
+  background: rgba(10, 143, 176, 0.08);
+}
+
+html[data-theme='light'] .filter-chip.active .count {
+  color: rgba(10, 143, 176, 0.85);
+}
+
+html[data-theme='light'] .publication-entry:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme='light'] .badge-completed {
+  color: #0b7a52;
+  border-color: rgba(15, 157, 99, 0.45);
+}
+
+html[data-theme='light'] .badge-ongoing {
+  color: #8a6100;
+  border-color: rgba(185, 124, 7, 0.45);
+}
+
+html[data-theme='light'] .badge-published {
+  color: #07637d;
+  border-color: rgba(10, 143, 176, 0.45);
+}
+
+html[data-theme='light'] .badge-pending {
+  color: var(--muted);
+  border-color: rgba(23, 48, 86, 0.22);
+  background: rgba(23, 48, 86, 0.04);
+}
+
+html[data-theme='light'] .modal-backdrop {
+  background: rgba(30, 45, 70, 0.45);
+}
+
+html[data-theme='light'] .modal-panel {
+  background: linear-gradient(180deg, #ffffff, #f4f8fd);
+  box-shadow: 0 30px 80px rgba(25, 45, 80, 0.28);
+}
+
+html[data-theme='light'] .footer {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme='light'] a.repo-link:hover {
+  color: var(--ink);
+}
+
+
+/* ===========================================================================
+   ROUND-4 — torn-paper shield corner + typing role line
+   =========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Torn-paper reveal at the hero's top-left corner */
+.hero-tear {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: clamp(130px, 14.5vw, 195px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+}
+
+.hero-tear-edge,
+.hero-tear-photo {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    85% 9%, 84% 17%, 65% 26%, 64% 34%, 45% 43%,
+    44% 52%, 25% 60%, 24% 69%, 5% 77%, 0 86%
+  );
+}
+
+/* White paper fibre along the rip */
+.hero-tear-edge {
+  background: linear-gradient(135deg, #f4f2ec, #dbe3ef);
+  transform: translate(5px, 5px);
+}
+
+/* The shield picture revealed underneath */
+.hero-tear-photo {
+  background-size: auto 155%;
+  background-position: 52% 92%;
+  box-shadow: inset -8px -8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.hero-tear-sk {
+  position: absolute;
+  left: 38%;
+  top: 39%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(56, 225, 255, 0.7), 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Keep hero content above the tear if they ever overlap */
+.hero-inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Typewriter role line */
+.hero-role {
+  min-height: 1.7em;
+}
+
+.type-line {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.type-text {
+  white-space: pre;
+}
+
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 4px;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-tear {
+    width: 112px;
+  }
+
+  .hero-tear-sk {
+    font-size: 1.15rem;
+  }
 }

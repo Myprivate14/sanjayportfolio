@@ -9,6 +9,20 @@
       content="Portfolio of Sanjay Kumar — B.Tech Computer Science graduate with hands-on networking lab experience in Cisco routing and switching, IPv4 addressing, subnetting, VLANs, DHCP, static routing and OSPF using GNS3, Cisco Packet Tracer and Wireshark."
     />
     <meta name="theme-color" content="#050a14" />
+    <script>
+      // Apply saved theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'light' ? '#eef3f9' : '#050a14');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
     <meta property="og:title" content="Sanjay Kumar — Network Engineer | Portfolio" />
     <meta
       property="og:description"

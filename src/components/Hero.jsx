@@ -1,12 +1,62 @@
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import NetworkTopology from './NetworkTopology.jsx'
 import { profile } from '../data/site.js'
 import { IconArrowRight, IconDownload } from './icons.jsx'
+import shieldImg from '../assets/shield.webp'
 
-/* Minimal cinematic hero: name in a cylindrical capsule, designation,
- * and three actions — nothing else. */
+const TITLES = ['Network Engineer', 'Cyber Security Analyst', 'Researcher', 'Programmer']
+
+/* Classic typewriter loop: type forward → hold → delete backwards → next.
+ * Under reduced motion it falls back to the first title, statically. */
+function useTypewriter(titles, reduce) {
+  const [text, setText] = useState(reduce ? titles[0] : '')
+
+  useEffect(() => {
+    if (reduce) {
+      setText(titles[0])
+      return undefined
+    }
+    let titleIndex = 0
+    let charIndex = 0
+    let deleting = false
+    let timer
+
+    const tick = () => {
+      const full = titles[titleIndex]
+      if (!deleting) {
+        charIndex += 1
+        setText(full.slice(0, charIndex))
+        if (charIndex >= full.length) {
+          deleting = true
+          timer = setTimeout(tick, 1700) // hold the completed title
+        } else {
+          timer = setTimeout(tick, 70 + Math.random() * 50)
+        }
+      } else {
+        charIndex -= 1
+        setText(full.slice(0, charIndex))
+        if (charIndex <= 0) {
+          deleting = false
+          titleIndex = (titleIndex + 1) % titles.length
+          timer = setTimeout(tick, 350)
+        } else {
+          timer = setTimeout(tick, 38)
+        }
+      }
+    }
+
+    timer = setTimeout(tick, 600)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce])
+
+  return text
+}
+
 export default function Hero() {
   const reduce = useReducedMotion()
+  const typed = useTypewriter(TITLES, reduce)
 
   const container = {
     hidden: {},
@@ -26,8 +76,20 @@ export default function Hero() {
         <div className="hero-vignette" />
       </div>
 
+      {/* Torn-paper corner at the top-left: the navy "paper" appears ripped
+          away, revealing the shield picture underneath with the SK monogram. */}
+      <div className="hero-tear" aria-hidden="true">
+        <span className="hero-tear-edge" />
+        <span className="hero-tear-photo" style={{ backgroundImage: `url(${shieldImg})` }} />
+        <span className="hero-tear-sk">SK</span>
+      </div>
+
       <div className="container hero-inner">
         <motion.div variants={container} initial="hidden" animate="show" className="hero-content">
+          <motion.p variants={item} className="hero-greeting">
+            Hello, this is
+          </motion.p>
+
           <motion.h1 variants={item} className="hero-title">
             <span className="hero-name-capsule">
               {profile.name}
@@ -35,8 +97,14 @@ export default function Hero() {
             </span>
           </motion.h1>
 
-          <motion.p variants={item} className="hero-role">
-            {profile.role}
+          <motion.p variants={item} className="hero-role" aria-label={TITLES.join(', ')}>
+            <span className="sr-only">
+              Roles: {TITLES.join(', ')}
+            </span>
+            <span className="type-line" aria-hidden="true">
+              <span className="type-text">{typed}</span>
+              <span className="type-caret" />
+            </span>
           </motion.p>
 
           <motion.div variants={item} className="hero-actions">

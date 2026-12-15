@@ -40,6 +40,95 @@
   color-scheme: dark;
 }
 
+/* Light theme — toggled via the sun/moon button in the navbar.
+   Applied with html[data-theme='light'] (later in cascade than :root). */
+html[data-theme='light'] {
+  --bg-0: #f5f8fc;
+  --bg-1: #eef3f9;
+  --bg-2: #e6edf6;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-2: rgba(255, 255, 255, 0.94);
+  --panel: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 248, 253, 0.8));
+
+  --line: rgba(23, 48, 86, 0.14);
+  --line-soft: rgba(23, 48, 86, 0.08);
+  --line-strong: rgba(10, 143, 176, 0.42);
+
+  --cyan: #0a8fb0;
+  --cyan-deep: #08708c;
+  --blue: #2f5fd0;
+  --ink: #0c1a2e;
+  --body-c: #3e5069;
+  --muted: #5c6e86;
+  --faint: #7e8fa6;
+
+  --ok: #0f9d63;
+  --warn: #b97c07;
+
+  --glow: 0 0 28px rgba(10, 143, 176, 0.12);
+  --shadow-card: 0 18px 44px rgba(25, 45, 80, 0.14);
+  color-scheme: light;
+}
+
+html[data-theme='light'] body {
+  background:
+    radial-gradient(1100px 720px at 82% -8%, rgba(47, 95, 208, 0.1), transparent 62%),
+    radial-gradient(880px 640px at -8% 34%, rgba(10, 143, 176, 0.08), transparent 58%),
+    var(--bg-1);
+}
+
+html[data-theme='light'] ::selection {
+  background: rgba(10, 143, 176, 0.22);
+  color: #0c1a2e;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: var(--bg-2);
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: #b7c5da;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: #98a9c2;
+}
+
+/* Chip / badge text needs more contrast on white */
+html[data-theme='light'] .chip {
+  color: #33497a;
+  background: rgba(47, 95, 208, 0.07);
+  border-color: rgba(23, 48, 86, 0.14);
+}
+
+html[data-theme='light'] .badge {
+  color: var(--muted);
+  border-color: rgba(23, 48, 86, 0.18);
+}
+
+html[data-theme='light'] .badge-muted {
+  color: #4a628f;
+  border-color: rgba(47, 95, 208, 0.3);
+}
+
+html[data-theme='light'] .pending-pill {
+  color: var(--warn);
+  border-color: rgba(185, 124, 7, 0.5);
+}
+
+html[data-theme='light'] .status-planned {
+  color: #566a84;
+  border-color: rgba(86, 106, 132, 0.4);
+}
+
+html[data-theme='light'] .status-completed {
+  border-color: rgba(15, 157, 99, 0.4);
+}
+
+html[data-theme='light'] .status-practising {
+  border-color: rgba(185, 124, 7, 0.4);
+}
+
 *,
 *::before,
 *::after {

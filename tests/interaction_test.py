@@ -164,6 +164,26 @@ with sync_playwright() as p:
     check('card points rendered', card0.locator('.point-list li').count() >= 2)
     check('tech chips are button-style', card0.locator('.btn-chip').count() >= 4)
 
+    # Theme toggle: dark -> light -> dark
+    tog = page.locator('.theme-toggle')
+    check('theme toggle present in nav', tog.count() == 1)
+    nav_order = page.evaluate("[...document.querySelector('.nav-actions').children].map(c => c.className)")
+    check('toggle sits after Get in touch, before burger',
+          'nav-cta' in nav_order[0] and 'theme-toggle' in nav_order[1] and 'nav-burger' in nav_order[2],
+          str(nav_order))
+    tog.click()
+    page.wait_for_timeout(400)
+    check('switches to light theme', page.evaluate("document.documentElement.getAttribute('data-theme')") == 'light')
+    check('theme persisted to localStorage', page.evaluate("localStorage.getItem('theme')") == 'light')
+    light_ink = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()")
+    check('light tokens applied', light_ink == '#0c1a2e', light_ink)
+    light_bg = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg-1').trim()")
+    check('light background applied', light_bg == '#eef3f9', light_bg)
+    tog.click()
+    page.wait_for_timeout(400)
+    check('switches back to dark', page.evaluate("document.documentElement.getAttribute('data-theme')") == 'dark')
+    check('dark tokens restored', page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()") == '#f2f7fd')
+
     # No horizontal overflow desktop
     ow = page.evaluate("document.documentElement.scrollWidth")
     check('no horizontal overflow (desktop)', ow <= 1440, f'scrollWidth={ow}')
@@ -188,8 +208,23 @@ with sync_playwright() as p:
     check('hero buttons My Projects / Resume / Contact',
           'My Projects' in labels and 'Resume' in labels and 'Contact Me' in labels, labels)
     check('no hero description paragraph', page.locator('.hero-desc').count() == 0)
+    check('hero greeting line present', page.locator('.hero-greeting').count() == 1)
+    name_fs = page.locator('.hero-name-capsule').evaluate('el => parseFloat(getComputedStyle(el).fontSize)')
+    check('hero name normal size (<=50px)', name_fs <= 50, f'{name_fs}px')
     resume_disabled = page.locator('.hero-actions button[disabled]').count() == 1
     check('resume button stays disabled (no fake PDF)', resume_disabled)
+
+    # Torn-paper shield corner
+    check('torn shield corner present', page.locator('.hero-tear').count() == 1)
+    check('SK monogram on shield', page.locator('.hero-tear-sk').inner_text() == 'SK')
+
+    # Typewriter roles
+    check('brand removed from navbar', page.locator('.brand').count() == 0)
+    sr = page.locator('.hero-role .sr-only').inner_text()
+    for role in ('Network Engineer', 'Cyber Security Analyst', 'Researcher', 'Programmer'):
+        check(f'typewriter includes "{role}"', role in sr)
+    typed_now = page.locator('.type-text').inner_text()
+    check('typing animation producing text', len(typed_now) >= 1, f'"{typed_now}"')
     page.close()
 
     # ---------------- Tablet ----------------

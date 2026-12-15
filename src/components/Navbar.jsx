@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { navLinks, navSectionMap } from '../data/site.js'
-import { IconMenu, IconX } from './icons.jsx'
+import { IconMenu, IconX, IconSun, IconMoon } from './icons.jsx'
 
 /* All section ids that should drive the active indicator, including
  * sub-sections that map onto a parent nav item. */
@@ -10,11 +10,33 @@ const observedIds = [
   ...Object.keys(navSectionMap)
 ]
 
+function readTheme() {
+  try {
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('home')
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [theme, setTheme] = useState(readTheme)
   const reduce = useReducedMotion()
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      /* storage unavailable — theme still applies for this session */
+    }
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', next === 'light' ? '#eef3f9' : '#050a14')
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -59,21 +81,6 @@ export default function Navbar() {
   return (
     <header className={`nav${scrolled ? ' nav-scrolled' : ''}`}>
       <div className="container nav-shell">
-        <a className="brand" href="#home" aria-label="Sanjay Kumar — back to home">
-          <svg className="brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-            <path d="M4 18 10 8l6 7 6-10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
-            <g fill="currentColor">
-              <circle cx="4" cy="18" r="2.4" />
-              <circle cx="10" cy="8" r="2.4" />
-              <circle cx="16" cy="15" r="2.4" />
-              <circle cx="22" cy="5" r="2.4" />
-            </g>
-          </svg>
-          <span>
-            Sanjay<span className="brand-dot">.</span>Kumar
-          </span>
-        </a>
-
         <nav className="nav-links" aria-label="Primary navigation">
           {navLinks.map((l) => {
             const isActive = l.id === active
@@ -105,6 +112,15 @@ export default function Navbar() {
           <a className="btn btn-primary btn-sm nav-cta" href="#contact">
             Get in touch
           </a>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <IconSun /> : <IconMoon />}
+          </button>
           <button
             type="button"
             className="nav-burger"
