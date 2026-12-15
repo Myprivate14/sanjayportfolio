@@ -5,9 +5,9 @@ A premium, cinematic single-page portfolio for **Sanjay Kumar** — Network Engi
 Framer Motion. Networking is the primary identity; cybersecurity appears only as a
 supporting skill area.
 
-> **Status:** redesigned, built, tested (67/67 automated interaction & layout
-> checks) and security-audited — **ready for GitHub publication**. Local git
-> repository is prepared; see "Publishing to GitHub" below.
+> **Status:** published at **https://github.com/Myprivate14/sanjayportfolio** —
+> redesigned, built, tested (67/67 automated interaction & layout checks) and
+> security-audited before push.
 
 ## Tech stack
 
@@ -93,15 +93,16 @@ src/
 
 ## Publishing to GitHub
 
-Repo name: **`sanjay-kumar-portfolio`** (GitHub does not allow spaces) under
-account `Myprivate14`. The project is already committed on branch `main`.
+Repo: **https://github.com/Myprivate14/sanjayportfolio** under account
+`Myprivate14`. Branch `main`.
 
 **Option A — push an existing clone (web UI + terminal):**
 
 1. Create the empty repo: <https://github.com/new> → name
    `sanjay-kumar-portfolio` → **Public** → do **not** initialize with README,
    .gitignore or license (the local repo already has commits).
-2. Export this workspace from Arena to your machine, then:
+2. (Already done — recorded here for reference) Export this workspace from
+   Arena to your machine, then:
 
 ```bash
 cd <exported-folder>
