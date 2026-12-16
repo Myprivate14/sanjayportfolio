@@ -1372,18 +1372,6 @@ a.repo-link:hover {
   color: var(--ink);
 }
 
-.repo-pending {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.05em;
-  color: var(--faint);
-  opacity: 0.75;
-  cursor: default;
-}
-
 .badge-pending {
   color: var(--muted);
   border-color: rgba(110, 144, 196, 0.3);

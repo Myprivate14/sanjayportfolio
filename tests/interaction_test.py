@@ -258,6 +258,9 @@ with sync_playwright() as p:
     check('publication technologies as buttons', tech_btns >= 8, f'count={tech_btns}')
     view_paper_links = page.locator('#research a.view-details-btn').count()
     check('no View Paper links without URLs', view_paper_links == 0, f'links={view_paper_links}')
+    check('pending paper button removed',
+          page.locator('#research .repo-pending').count() == 0
+          and 'View Paper — pending' not in page.locator('#research').inner_text())
 
     # Section order
     order = page.evaluate("""() => ['home','about','skills','networking-projects','cybersecurity-projects','academic-projects','labs','research','training','volunteer','certifications','contact']

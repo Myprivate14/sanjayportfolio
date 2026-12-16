@@ -123,20 +123,16 @@ function PublicationEntry({ paper, index }) {
                 </span>
               ))}
             </div>
-            <div className="publication-actions">
-              {hasLink ? (
+            {hasLink && (
+              <div className="publication-actions">
                 <a className="view-details-btn" href={linkHref} target="_blank" rel="noopener noreferrer">
                   View Paper
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
-              ) : (
-                <span className="repo-pending" title="Paper PDF / URL pending">
-                  View Paper — pending
-                </span>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </article>
