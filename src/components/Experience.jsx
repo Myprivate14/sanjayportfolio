@@ -7,7 +7,7 @@ export function Training() {
   return (
     <section id="training" className="section" aria-label="Training">
       <div className="container">
-        <SectionHeader number="08 /" kicker="Development" title="Training" />
+        <SectionHeader number="08 /" kicker="Development" title="Training" center />
 
         <Reveal>
           <article className="card xp-card">
@@ -46,8 +46,7 @@ export function Volunteer() {
           number="09 /"
           kicker="Community"
           title="Volunteer experience"
-          lead="Unpaid community engagement focused on cybercrime awareness and public-source research."
-        />
+          lead="Unpaid community engagement focused on cybercrime awareness and public-source research." center />
 
         <Reveal>
           <article className="card xp-card">

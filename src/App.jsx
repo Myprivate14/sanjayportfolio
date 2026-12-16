@@ -17,7 +17,10 @@ import {
 import { Training, Volunteer } from './components/Experience.jsx'
 
 export default function App() {
-  const [modalProject, setModalProject] = useState(null)
+  /* modal = { project, items } — items lets the dialog offer
+   * Prev / Next switching across the section it was opened from. */
+  const [modal, setModal] = useState(null)
+  const openProject = (project, items) => setModal({ project, items })
 
   return (
     <>
@@ -31,11 +34,11 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
-        <NetworkingProjects onOpen={setModalProject} />
-        <CybersecurityProjects onOpen={setModalProject} />
+        <NetworkingProjects onOpen={openProject} />
+        <CybersecurityProjects onOpen={openProject} />
+        <AcademicProjects onOpen={openProject} />
         <Labs />
         <ResearchPublications />
-        <AcademicProjects onOpen={setModalProject} />
         <Training />
         <Volunteer />
         <Certifications />
@@ -44,7 +47,12 @@ export default function App() {
 
       <Footer />
 
-      <ProjectModal project={modalProject} onClose={() => setModalProject(null)} />
+      <ProjectModal
+        project={modal ? modal.project : null}
+        items={modal ? modal.items : null}
+        onSelect={(p) => setModal((m) => (m ? { ...m, project: p } : m))}
+        onClose={() => setModal(null)}
+      />
     </>
   )
 }

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0a20"/><stop offset="1" stop-color="#171238"/>
+    </linearGradient>
+    <linearGradient id="glow2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a99bff" stop-opacity=".28"/><stop offset="1" stop-color="#a99bff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <circle cx="560" cy="70" r="140" fill="url(#glow2)"/>
+  <circle cx="60" cy="320" r="110" fill="#7c6cff" opacity=".06"/>
+
+  <!-- monitor: event viewer mini -->
+  <rect x="46" y="58" width="300" height="180" rx="8" fill="#141031" stroke="#342a66" stroke-width="2"/>
+  <rect x="46" y="58" width="300" height="24" rx="8" fill="#1d1745"/>
+  <circle cx="62" cy="70" r="4" fill="#ff5f57"/><circle cx="76" cy="70" r="4" fill="#febc2e"/><circle cx="90" cy="70" r="4" fill="#28c840"/>
+  <text x="196" y="74" fill="#9c92d6" font-size="11" text-anchor="middle">Event Viewer · Security</text>
+  <g font-family="Consolas, monospace" font-size="9.5">
+    <rect x="54" y="90" width="284" height="14" fill="#1d1745"/>
+    <text x="58" y="100" fill="#9c92d6">Level   Date and Time            Source                    ID</text>
+    <text x="58" y="118" fill="#b8f0c8">Information  12/16/2026 10:42 AM  Security-Auditing        4624</text>
+    <text x="58" y="134" fill="#ffb3b3">Error       12/16/2026 10:41 AM  Security-Auditing        4625</text>
+    <text x="58" y="150" fill="#b8f0c8">Information  12/16/2026 10:39 AM  Security-Auditing        4624</text>
+    <text x="58" y="166" fill="#c9c1ff">Information  12/16/2026 10:35 AM  Microsoft-Windows-Sysmon 1</text>
+    <text x="58" y="182" fill="#b8f0c8">Information  12/16/2026 10:33 AM  Security-Auditing        4624</text>
+    <text x="58" y="198" fill="#ffb3b3">Error       12/16/2026 10:31 AM  Security-Auditing        4625</text>
+  </g>
+  <rect x="54" y="210" width="284" height="20" rx="4" fill="#0d0a20"/>
+  <text x="196" y="224" fill="#a99bff" font-size="10" text-anchor="middle">6 events · Windows Security log</text>
+
+  <!-- mini splunk panel -->
+  <rect x="374" y="110" width="220" height="128" rx="8" fill="#141031" stroke="#342a66" stroke-width="2"/>
+  <rect x="374" y="110" width="220" height="22" rx="8" fill="#1d1745"/>
+  <text x="484" y="125" fill="#9c92d6" font-size="11" text-anchor="middle">Splunk · Security Monitoring</text>
+  <rect x="384" y="140" width="200" height="18" rx="4" fill="#0d0a20" stroke="#342a66"/>
+  <text x="390" y="153" font-family="Consolas, monospace" font-size="8.5" fill="#7cc1ff">index=security EventCode=4624 OR 4625</text>
+  <g>
+    <rect x="384" y="166" width="26" height="34" fill="#7c6cff" opacity=".85"/>
+    <rect x="416" y="174" width="26" height="26" fill="#4f8cff" opacity=".85"/>
+    <rect x="448" y="162" width="26" height="38" fill="#7c6cff" opacity=".85"/>
+    <rect x="480" y="180" width="26" height="20" fill="#4f8cff" opacity=".85"/>
+    <rect x="512" y="170" width="26" height="30" fill="#7c6cff" opacity=".85"/>
+    <rect x="544" y="184" width="26" height="16" fill="#4f8cff" opacity=".85"/>
+    <line x1="384" y1="204" x2="584" y2="204" stroke="#342a66"/>
+  </g>
+  <text x="484" y="226" fill="#9c92d6" font-size="9.5" text-anchor="middle">Event timeline (sample) · 4624 / 4625</text>
+
+  <!-- title block -->
+  <text x="46" y="284" fill="#f0ecff" font-size="24" font-weight="700">Windows Security Monitoring</text>
+  <text x="46" y="312" fill="#f0ecff" font-size="24" font-weight="700">Using Sysmon and Splunk</text>
+  <rect x="46" y="326" width="76" height="22" rx="11" fill="#a99bff"/>
+  <text x="84" y="341" fill="#171238" font-size="12" font-weight="700" text-anchor="middle">SP-02</text>
+  <rect x="132" y="326" width="150" height="22" rx="11" fill="none" stroke="#a99bff" stroke-opacity=".65"/>
+  <text x="207" y="341" fill="#c3b9ff" font-size="11" text-anchor="middle">Security Lab Project</text>
+  <text x="594" y="341" fill="#f0b64c" font-size="10" text-anchor="end" font-family="Consolas, monospace">ILLUSTRATIVE</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#0a1f38"/>
+    </linearGradient>
+    <linearGradient id="glow1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38e1ff" stop-opacity=".25"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <circle cx="540" cy="60" r="130" fill="url(#glow1)"/>
+  <circle cx="80" cy="320" r="110" fill="#38e1ff" opacity=".05"/>
+
+  <!-- monitor with mini Wireshark -->
+  <rect x="46" y="58" width="300" height="180" rx="8" fill="#0b1a30" stroke="#1d3a5c" stroke-width="2"/>
+  <rect x="46" y="58" width="300" height="24" rx="8" fill="#12253f"/>
+  <circle cx="62" cy="70" r="4" fill="#ff5f57"/><circle cx="76" cy="70" r="4" fill="#febc2e"/><circle cx="90" cy="70" r="4" fill="#28c840"/>
+  <text x="196" y="74" fill="#7f9bb8" font-size="11" text-anchor="middle">Wireshark · lab-capture.pcapng</text>
+  <g font-family="Consolas, monospace" font-size="9">
+    <rect x="54" y="90" width="284" height="14" fill="#12253f"/>
+    <text x="58" y="100" fill="#7f9bb8">No.  Time     Source          Dest           Proto  Info</text>
+    <text x="58" y="118" fill="#ffd9a0">1  0.0000  192.168.1.10    192.168.1.1    ARP    Who has 192.168.1.1?</text>
+    <text x="58" y="134" fill="#a8d8ff">3  0.0018  192.168.1.10    192.168.1.1    DNS    Standard query A lab.local</text>
+    <text x="58" y="150" fill="#b8ffb8">5  0.0101  192.168.1.10    192.168.1.20   TCP    [SYN] Seq=0 Win=64240</text>
+    <text x="58" y="166" fill="#b8ffb8">6  0.0103  192.168.1.20    192.168.1.10   TCP    [SYN, ACK] Seq=0 Ack=1</text>
+    <text x="58" y="182" fill="#ffc9c9">8  0.0217  192.168.1.10    192.168.1.1    ICMP   Echo (ping) request</text>
+    <text x="58" y="198" fill="#ffe9a8">10 0.0332  192.168.1.10    192.168.1.1    UDP    68 → 67 DHCP Discover</text>
+  </g>
+
+  <!-- mini terminal -->
+  <rect x="374" y="110" width="220" height="128" rx="8" fill="#05080f" stroke="#1d3a5c" stroke-width="2"/>
+  <rect x="374" y="110" width="220" height="22" rx="8" fill="#101a2b"/>
+  <text x="484" y="125" fill="#7f9bb8" font-size="11" text-anchor="middle">Command Prompt</text>
+  <g font-family="Consolas, monospace" font-size="10" fill="#d7e7f7">
+    <text x="384" y="148" fill="#38e1ff">C:\Users\Kumar&gt;nmap -sn 192.168.1.0/24</text>
+    <text x="384" y="166">Nmap scan report for 192.168.1.1</text>
+    <text x="384" y="182">Host is up (0.0021s latency).</text>
+    <text x="384" y="198">Nmap scan report for 192.168.1.10</text>
+    <text x="384" y="214">Host is up (0.00042s latency).</text>
+    <text x="384" y="230" fill="#38e1ff">C:\Users\Kumar&gt;_</text>
+  </g>
+
+  <!-- title block -->
+  <text x="46" y="284" fill="#eaf6ff" font-size="24" font-weight="700">Network Traffic Analysis</text>
+  <text x="46" y="312" fill="#eaf6ff" font-size="24" font-weight="700">Using Wireshark and Nmap</text>
+  <rect x="46" y="326" width="76" height="22" rx="11" fill="#38e1ff"/>
+  <text x="84" y="341" fill="#04202c" font-size="12" font-weight="700" text-anchor="middle">SP-01</text>
+  <rect x="132" y="326" width="150" height="22" rx="11" fill="none" stroke="#38e1ff" stroke-opacity=".6"/>
+  <text x="207" y="341" fill="#8fdff2" font-size="11" text-anchor="middle">Security Lab Project</text>
+  <text x="594" y="341" fill="#f0b64c" font-size="10" text-anchor="end" font-family="Consolas, monospace">ILLUSTRATIVE</text>
+</svg>

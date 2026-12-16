@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="960" height="320" rx="10" fill="#071426"/>
+  <text x="480" y="36" fill="#eaf6ff" font-size="18" font-weight="700" text-anchor="middle">Lab Network Topology</text>
+
+  <!-- links -->
+  <g stroke="#38e1ff" stroke-width="2.5" opacity=".7">
+    <line x1="230" y1="150" x2="330" y2="150"/>
+    <line x1="470" y1="150" x2="570" y2="150"/>
+    <line x1="710" y1="150" x2="810" y2="150"/>
+  </g>
+  <g fill="#38e1ff">
+    <polygon points="330,150 318,144 318,156"/>
+    <polygon points="570,150 558,144 558,156"/>
+    <polygon points="810,150 798,144 798,156"/>
+  </g>
+
+  <!-- node 1: workstation -->
+  <g>
+    <rect x="70" y="105" width="160" height="90" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <rect x="118" y="122" width="64" height="40" rx="4" fill="#071426" stroke="#38e1ff"/>
+    <rect x="124" y="128" width="52" height="28" fill="#0e2c47"/>
+    <rect x="140" y="166" width="20" height="5" fill="#38e1ff"/>
+    <rect x="128" y="171" width="44" height="4" rx="2" fill="#38e1ff" opacity=".6"/>
+    <text x="150" y="222" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Kumar Workstation</text>
+    <text x="150" y="242" fill="#8fdff2" font-size="12" text-anchor="middle" font-family="Consolas, monospace">192.168.1.10</text>
+    <text x="150" y="260" fill="#7f9bb8" font-size="11" text-anchor="middle">Wireshark · Nmap</text>
+  </g>
+
+  <!-- node 2: switch -->
+  <g>
+    <rect x="330" y="105" width="140" height="90" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <rect x="358" y="128" width="84" height="34" rx="6" fill="#071426" stroke="#38e1ff"/>
+    <g fill="#38e1ff">
+      <rect x="366" y="138" width="10" height="8" rx="1"/><rect x="382" y="138" width="10" height="8" rx="1"/>
+      <rect x="398" y="138" width="10" height="8" rx="1"/><rect x="414" y="138" width="10" height="8" rx="1"/>
+      <rect x="430" y="138" width="10" height="8" rx="1"/>
+    </g>
+    <text x="400" y="222" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Switch</text>
+    <text x="400" y="242" fill="#8fdff2" font-size="12" text-anchor="middle" font-family="Consolas, monospace">Lab LAN</text>
+    <text x="400" y="260" fill="#7f9bb8" font-size="11" text-anchor="middle">Layer 2 · VLAN 10</text>
+  </g>
+
+  <!-- node 3: router -->
+  <g>
+    <rect x="570" y="105" width="140" height="90" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <circle cx="640" cy="145" r="24" fill="#071426" stroke="#38e1ff" stroke-width="2"/>
+    <g stroke="#38e1ff" stroke-width="2" fill="none">
+      <path d="M628 145 h24 M640 133 v24 M632 137 l16 16 M648 137 l-16 16"/>
+    </g>
+    <text x="640" y="222" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Router</text>
+    <text x="640" y="242" fill="#8fdff2" font-size="12" text-anchor="middle" font-family="Consolas, monospace">192.168.1.1</text>
+    <text x="640" y="260" fill="#7f9bb8" font-size="11" text-anchor="middle">Gateway · NAT</text>
+  </g>
+
+  <!-- node 4: lab network -->
+  <g>
+    <rect x="810" y="105" width="120" height="90" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <g fill="none" stroke="#38e1ff" stroke-width="2">
+      <circle cx="870" cy="132" r="7"/><circle cx="850" cy="158" r="7"/><circle cx="890" cy="158" r="7"/>
+      <line x1="865" y1="138" x2="854" y2="152"/><line x1="875" y1="138" x2="886" y2="152"/>
+      <line x1="857" y1="158" x2="883" y2="158"/>
+    </g>
+    <text x="870" y="222" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Lab Network</text>
+    <text x="870" y="242" fill="#8fdff2" font-size="12" text-anchor="middle" font-family="Consolas, monospace">192.168.1.0/24</text>
+    <text x="870" y="260" fill="#7f9bb8" font-size="11" text-anchor="middle">Devices analysed</text>
+  </g>
+
+  <text x="480" y="300" fill="#7f9bb8" font-size="11.5" text-anchor="middle" font-family="Consolas, monospace">Illustrative topology diagram — not a screenshot or experimental evidence</text>
+</svg>

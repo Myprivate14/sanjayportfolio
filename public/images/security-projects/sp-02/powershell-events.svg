@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="960" height="620" rx="10" fill="#012456"/>
+  <rect width="960" height="34" rx="10" fill="#1b3a6b"/>
+  <rect y="24" width="960" height="10" fill="#1b3a6b"/>
+  <circle cx="20" cy="17" r="5" fill="#ff5f57"/><circle cx="38" cy="17" r="5" fill="#febc2e"/><circle cx="56" cy="17" r="5" fill="#28c840"/>
+  <text x="480" y="22" fill="#dce9ff" font-size="13" text-anchor="middle">Windows PowerShell</text>
+
+  <g font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#e8eefc">
+    <text x="20" y="66">Windows PowerShell</text>
+    <text x="20" y="90">Copyright (C) Microsoft Corporation. All rights reserved.</text>
+
+    <text x="20" y="136" fill="#ffffff">PS C:\Users\Kumar&gt; <tspan fill="#7cd4ff">Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625}</tspan></text>
+
+    <text x="20" y="176">   ProviderName: Microsoft-Windows-Security-Auditing</text>
+
+    <text x="20" y="214" fill="#9fc3ff">TimeCreated              Id LevelDisplayName Message</text>
+    <text x="20" y="236" fill="#9fc3ff">----------------- -- ----- ---------------- -------</text>
+
+    <text x="20" y="262">12/16/2026 10:42:13 AM 4624 Information      An account was successfully logged on.</text>
+    <text x="20" y="288">12/16/2026 10:41:58 AM 4625 Error            An account failed to log on.</text>
+    <text x="20" y="314">12/16/2026 10:39:04 AM 4624 Information      An account was successfully logged on.</text>
+    <text x="20" y="340">12/16/2026 10:35:47 AM 4624 Information      An account was successfully logged on.</text>
+    <text x="20" y="366">12/16/2026 10:31:22 AM 4625 Error            An account failed to log on.</text>
+    <text x="20" y="392">12/16/2026 10:28:09 AM 4624 Information      An account was successfully logged on.</text>
+
+    <text x="20" y="436" fill="#ffffff">PS C:\Users\Kumar&gt; <tspan fill="#7cd4ff">Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} |</tspan></text>
+    <text x="44" y="462" fill="#7cd4ff">Select-Object -First 3 TimeCreated, Id, Message</text>
+
+    <text x="20" y="500">TimeCreated              Id Message</text>
+    <text x="20" y="526">----------------- -- -------</text>
+    <text x="20" y="552">12/16/2026 10:41:58 AM 4625 An account failed to log on. (sample)</text>
+    <text x="20" y="578">12/16/2026 10:31:22 AM 4625 An account failed to log on. (sample)</text>
+
+    <text x="20" y="608" fill="#ffffff">PS C:\Users\Kumar&gt;<tspan fill="#e8eefc">_</tspan></text>
+  </g>
+  <text x="940" y="606" font-size="11" fill="#f0b64c" text-anchor="end" font-family="Consolas, monospace">SIMULATED LAB VISUAL</text>
+</svg>

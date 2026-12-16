@@ -11,7 +11,7 @@ function rng(seed) {
   }
 }
 
-export default function TopologyPlaceholder({ seed = 7, caption = 'Topology screenshot — placeholder' }) {
+export default function TopologyPlaceholder({ seed = 7, caption = 'Illustrative topology diagram — placeholder' }) {
   const rand = rng(seed)
   const nodes = []
   const cols = 5

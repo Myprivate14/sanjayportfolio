@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1040" height="640" rx="10" fill="#0d0a20"/>
+  <!-- top bar -->
+  <rect width="1040" height="44" rx="10" fill="#171238"/>
+  <rect y="34" width="1040" height="10" fill="#171238"/>
+  <circle cx="20" cy="21" r="5" fill="#ff5f57"/><circle cx="38" cy="21" r="5" fill="#febc2e"/><circle cx="56" cy="21" r="5" fill="#28c840"/>
+  <text x="120" y="27" fill="#e6e1ff" font-size="14" font-weight="600">Splunk Enterprise · Security Monitoring</text>
+  <text x="1024" y="27" fill="#9c92d6" font-size="12" text-anchor="end">lab-search · sample dashboard</text>
+
+  <!-- search bar -->
+  <rect x="20" y="60" width="1000" height="44" rx="8" fill="#141031" stroke="#342a66"/>
+  <text x="36" y="87" font-family="Consolas, monospace" font-size="13.5" fill="#7cc1ff">index=windows_security (EventCode=4624 OR EventCode=4625) | timechart span=1h count by EventCode</text>
+  <rect x="920" y="68" width="88" height="28" rx="6" fill="#7c6cff"/>
+  <text x="964" y="87" font-size="13" font-weight="600" fill="#171238" text-anchor="middle">Search</text>
+
+  <!-- panel 1: timeline -->
+  <rect x="20" y="124" width="640" height="240" rx="10" fill="#141031" stroke="#342a66"/>
+  <text x="40" y="154" fill="#e6e1ff" font-size="14.5" font-weight="600">Logon Event Timeline (sample)</text>
+  <text x="40" y="174" fill="#9c92d6" font-size="11.5">4624 success · 4625 failure — simulated sample, no real detection counts</text>
+  <!-- axes -->
+  <line x1="56" y1="330" x2="640" y2="330" stroke="#342a66"/>
+  <line x1="56" y1="196" x2="56" y2="330" stroke="#342a66"/>
+  <!-- bars: pairs (4624 violet, 4625 blue), no numeric y labels -->
+  <g>
+    <rect x="80" y="252" width="16" height="78" fill="#7c6cff"/><rect x="100" y="298" width="16" height="32" fill="#4f8cff"/>
+    <rect x="150" y="230" width="16" height="100" fill="#7c6cff"/><rect x="170" y="286" width="16" height="44" fill="#4f8cff"/>
+    <rect x="220" y="262" width="16" height="68" fill="#7c6cff"/><rect x="240" y="304" width="16" height="26" fill="#4f8cff"/>
+    <rect x="290" y="216" width="16" height="114" fill="#7c6cff"/><rect x="310" y="292" width="16" height="38" fill="#4f8cff"/>
+    <rect x="360" y="244" width="16" height="86" fill="#7c6cff"/><rect x="380" y="310" width="16" height="20" fill="#4f8cff"/>
+    <rect x="430" y="270" width="16" height="60" fill="#7c6cff"/><rect x="450" y="296" width="16" height="34" fill="#4f8cff"/>
+    <rect x="500" y="238" width="16" height="92" fill="#7c6cff"/><rect x="520" y="302" width="16" height="28" fill="#4f8cff"/>
+    <rect x="570" y="258" width="16" height="72" fill="#7c6cff"/><rect x="590" y="290" width="16" height="40" fill="#4f8cff"/>
+  </g>
+  <g font-size="10.5" fill="#9c92d6" text-anchor="middle">
+    <text x="98" y="346">08:00</text><text x="238" y="346">10:00</text><text x="378" y="346">12:00</text>
+    <text x="518" y="346">14:00</text><text x="606" y="346">16:00</text>
+  </g>
+  <!-- legend -->
+  <rect x="440" y="146" width="12" height="12" fill="#7c6cff"/><text x="458" y="157" font-size="11.5" fill="#c9c1ff">4624</text>
+  <rect x="510" y="146" width="12" height="12" fill="#4f8cff"/><text x="528" y="157" font-size="11.5" fill="#b7ccff">4625</text>
+
+  <!-- panel 2: event breakdown -->
+  <rect x="680" y="124" width="340" height="240" rx="10" fill="#141031" stroke="#342a66"/>
+  <text x="700" y="154" fill="#e6e1ff" font-size="14.5" font-weight="600">Event Breakdown (sample)</text>
+  <g font-size="13">
+    <rect x="700" y="178" width="300" height="52" rx="8" fill="#1d1745"/>
+    <circle cx="726" cy="204" r="10" fill="#7c6cff"/>
+    <text x="746" y="200" fill="#e6e1ff" font-weight="600">Event ID 4624</text>
+    <text x="746" y="218" fill="#9c92d6" font-size="11.5">Successful logon · Logon Type 3</text>
+
+    <rect x="700" y="244" width="300" height="52" rx="8" fill="#1d1745"/>
+    <circle cx="726" cy="270" r="10" fill="#4f8cff"/>
+    <text x="746" y="266" fill="#e6e1ff" font-weight="600">Event ID 4625</text>
+    <text x="746" y="284" fill="#9c92d6" font-size="11.5">Failed logon · Logon Type 3</text>
+
+    <rect x="700" y="310" width="300" height="40" rx="8" fill="#1d1745"/>
+    <text x="716" y="335" fill="#9c92d6" font-size="12">Source: Security log · WS-LAB-01</text>
+  </g>
+
+  <!-- panel 3: recent events -->
+  <rect x="20" y="384" width="1000" height="212" rx="10" fill="#141031" stroke="#342a66"/>
+  <text x="40" y="414" fill="#e6e1ff" font-size="14.5" font-weight="600">Recent Events (sample)</text>
+  <rect x="40" y="430" width="960" height="26" fill="#1d1745"/>
+  <g font-size="12" font-weight="600" fill="#9c92d6">
+    <text x="56" y="448">Time</text><text x="300" y="448">EventCode</text><text x="440" y="448">Result</text><text x="620" y="448">Logon Type</text><text x="780" y="448">Account</text>
+  </g>
+  <g font-size="12.5" fill="#dcd6ff">
+    <text x="56" y="478">12/16/2026 10:42:13 AM</text><text x="300" y="478" fill="#c9c1ff">4624</text><text x="440" y="478" fill="#8ce0a8">Success</text><text x="620" y="478">3 (Network)</text><text x="780" y="478">labuser</text>
+    <text x="56" y="506">12/16/2026 10:41:58 AM</text><text x="300" y="506" fill="#c9c1ff">4625</text><text x="440" y="506" fill="#ff9db0">Failure</text><text x="620" y="506">3 (Network)</text><text x="780" y="506">labuser</text>
+    <text x="56" y="534">12/16/2026 10:39:04 AM</text><text x="300" y="534" fill="#c9c1ff">4624</text><text x="440" y="534" fill="#8ce0a8">Success</text><text x="620" y="534">2 (Interactive)</text><text x="780" y="534">labuser</text>
+    <text x="56" y="562">12/16/2026 10:31:22 AM</text><text x="300" y="562" fill="#c9c1ff">4625</text><text x="440" y="562" fill="#ff9db0">Failure</text><text x="620" y="562">3 (Network)</text><text x="780" y="562">labuser</text>
+  </g>
+
+  <text x="520" y="622" fill="#f0b64c" font-size="11.5" text-anchor="middle" font-family="Consolas, monospace">SIMULATED DASHBOARD — SAMPLE DATA, NO REAL DETECTION COUNTS OR INCIDENT STATISTICS</text>
+</svg>

@@ -39,6 +39,8 @@ check-*.png
 
 # Session artifacts — screenshots, uploads, scratch files
 round*-*.png
+chk*.png
+verify-*.png
 final*-*.png
 check-*.png
 uploads/

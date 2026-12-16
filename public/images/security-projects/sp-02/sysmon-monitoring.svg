@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1040" height="620" rx="10" fill="#f0f0f0"/>
+  <rect width="1040" height="34" rx="10" fill="#1b1b36"/>
+  <rect y="24" width="1040" height="10" fill="#1b1b36"/>
+  <circle cx="20" cy="17" r="5" fill="#ff5f57"/><circle cx="38" cy="17" r="5" fill="#febc2e"/><circle cx="56" cy="17" r="5" fill="#28c840"/>
+  <text x="520" y="22" fill="#dcdcdc" font-size="13" text-anchor="middle">Event Viewer — Microsoft-Windows-Sysmon/Operational</text>
+
+  <!-- tree -->
+  <rect x="0" y="34" width="264" height="586" fill="#ffffff" stroke="#d0d0d0"/>
+  <text x="14" y="62" font-size="13" font-weight="600" fill="#1a1a1a">Event Viewer (Local)</text>
+  <g font-size="12" fill="#333">
+    <text x="26" y="90">▸ Custom Views</text>
+    <text x="26" y="116">▸ Windows Logs</text>
+    <text x="26" y="142">▾ Applications and Services Logs</text>
+    <text x="44" y="168">▾ Microsoft</text>
+    <text x="62" y="194">▾ Windows</text>
+    <text x="80" y="220">▾ Sysmon</text>
+    <rect x="70" y="228" width="186" height="24" fill="#cce8ff" stroke="#99d1ff"/>
+    <text x="96" y="245" font-weight="600" fill="#0b3d91">Operational</text>
+    <text x="80" y="274">▸ Windows PowerShell</text>
+  </g>
+  <rect x="10" y="310" width="244" height="70" rx="6" fill="#fff8e6" stroke="#f0d48a"/>
+  <text x="22" y="334" font-size="11.5" font-weight="600" fill="#8a6d1a">Sample event records —</text>
+  <text x="22" y="354" font-size="11.5" fill="#8a6d1a">illustrative data, not actual</text>
+  <text x="22" y="374" font-size="11.5" fill="#8a6d1a">collected lab events.</text>
+
+  <!-- list header -->
+  <rect x="264" y="34" width="776" height="36" fill="#e8e8e8" stroke="#d0d0d0"/>
+  <text x="278" y="58" font-size="13" font-weight="600" fill="#1a1a1a">Sysmon · Operational</text>
+  <rect x="264" y="70" width="776" height="24" fill="#f6f6f6" stroke="#d0d0d0"/>
+  <g font-size="11.5" font-weight="600" fill="#444">
+    <text x="276" y="87">Level</text><text x="350" y="87">Date and Time</text><text x="540" y="87">Event ID</text><text x="640" y="87">Task</text><text x="810" y="87">Details</text>
+  </g>
+
+  <g font-size="11.5">
+    <rect x="264" y="94" width="776" height="28" fill="#e9f4ff" stroke="#d0d0d0"/>
+    <text x="276" y="112" fill="#107c10">Information</text><text x="350" y="112" fill="#222">12/16/2026 10:42:09 AM</text><text x="540" y="112" fill="#222" font-weight="600">1</text><text x="640" y="112" fill="#222">Process Create</text><text x="810" y="112" fill="#222">C:\Windows\System32\powershell.exe</text>
+
+    <rect x="264" y="122" width="776" height="28" fill="#ffffff" stroke="#d0d0d0"/>
+    <text x="276" y="140" fill="#107c10">Information</text><text x="350" y="140" fill="#222">12/16/2026 10:42:11 AM</text><text x="540" y="140" fill="#222" font-weight="600">3</text><text x="640" y="140" fill="#222">Network Connection</text><text x="810" y="140" fill="#222">192.168.1.10:52344 → 192.168.1.20:80</text>
+
+    <rect x="264" y="150" width="776" height="28" fill="#ffffff" stroke="#d0d0d0"/>
+    <text x="276" y="168" fill="#107c10">Information</text><text x="350" y="168" fill="#222">12/16/2026 10:42:15 AM</text><text x="540" y="168" fill="#222" font-weight="600">11</text><text x="640" y="168" fill="#222">File Create</text><text x="810" y="168" fill="#222">C:\Users\Kumar\Documents\lab-notes.txt</text>
+
+    <rect x="264" y="178" width="776" height="28" fill="#fde7e7" stroke="#d0d0d0"/>
+    <text x="276" y="196" fill="#c42b1c">Warning</text><text x="350" y="196" fill="#222">12/16/2026 10:43:02 AM</text><text x="540" y="196" fill="#222" font-weight="600">1</text><text x="640" y="196" fill="#222">Process Create</text><text x="810" y="196" fill="#222">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</text>
+
+    <rect x="264" y="206" width="776" height="28" fill="#ffffff" stroke="#d0d0d0"/>
+    <text x="276" y="224" fill="#107c10">Information</text><text x="350" y="224" fill="#222">12/16/2026 10:44:36 AM</text><text x="540" y="224" fill="#222" font-weight="600">3</text><text x="640" y="224" fill="#222">Network Connection</text><text x="810" y="224" fill="#222">192.168.1.10:53012 → 192.168.1.1:53</text>
+  </g>
+
+  <!-- details -->
+  <rect x="264" y="242" width="776" height="378" fill="#ffffff" stroke="#d0d0d0"/>
+  <rect x="264" y="242" width="776" height="30" fill="#f6f6f6" stroke="#d0d0d0"/>
+  <text x="278" y="262" font-size="12.5" font-weight="600" fill="#0b5ed7">General</text>
+  <text x="278" y="296" font-size="13" font-weight="600" fill="#1a1a1a">Event ID 1 · Process Create (sample record)</text>
+  <g font-size="12.5" fill="#333">
+    <text x="278" y="324">UtcTime: 2026-12-16 05:12:09.118 (sample)</text>
+    <text x="278" y="348">ProcessGuid: {SAMPLE-0000-0000-0000-000000000001}</text>
+    <text x="278" y="372">ProcessId: 4128   Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</text>
+    <text x="278" y="396">FileVersion: 10.0.19041.1   Description: Windows PowerShell</text>
+    <text x="278" y="420">CommandLine: powershell.exe -NoProfile -ExecutionPolicy Bypass (sample)</text>
+    <text x="278" y="444">User: WS-LAB-01\labuser   LogonId: 0x1E2A4   TerminalSessionId: 1</text>
+    <text x="278" y="468">Hashes: SHA256=(sample placeholder — real digests not displayed)</text>
+    <text x="278" y="492">ParentProcessId: 2840   ParentImage: C:\Windows\System32\cmd.exe</text>
+  </g>
+  <rect x="278" y="516" width="520" height="54" rx="6" fill="#eef7ee" stroke="#a8d5a8"/>
+  <text x="290" y="538" font-size="12" fill="#1a6b1a">Sysmon records process, network and file activity into the</text>
+  <text x="290" y="558" font-size="12" fill="#1a6b1a">Operational log for collection by Splunk (lab exercise).</text>
+
+  <text x="1026" y="612" font-size="11" fill="#b8860b" text-anchor="end" font-family="Consolas, monospace">SIMULATED LAB VISUAL — SAMPLE DATA</text>
+</svg>

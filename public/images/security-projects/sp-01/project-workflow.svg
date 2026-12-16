@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1040" height="420" rx="10" fill="#071426"/>
+  <text x="520" y="44" fill="#eaf6ff" font-size="19" font-weight="700" text-anchor="middle">SP-01 Project Workflow</text>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="30" y="90" width="150" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="105" y="124" font-size="24" text-anchor="middle">🖥️</text>
+    <text x="105" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Lab Setup</text>
+    <text x="105" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">Isolated lab</text>
+    <text x="105" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">network ready</text>
+  </g>
+  <polygon points="196,145 184,139 184,151" fill="#38e1ff"/>
+  <line x1="180" y1="145" x2="196" y2="145" stroke="#38e1ff" stroke-width="2.5"/>
+
+  <!-- step 2 -->
+  <g>
+    <rect x="200" y="90" width="150" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="275" y="124" font-size="24" text-anchor="middle">📡</text>
+    <text x="275" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Packet Capture</text>
+    <text x="275" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">Wireshark on</text>
+    <text x="275" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">the workstation</text>
+  </g>
+  <line x1="350" y1="145" x2="366" y2="145" stroke="#38e1ff" stroke-width="2.5"/>
+  <polygon points="366,145 354,139 354,151" fill="#38e1ff"/>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="370" y="90" width="150" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="445" y="124" font-size="24" text-anchor="middle">🔎</text>
+    <text x="445" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Protocol Filtering</text>
+    <text x="445" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">Display filters per</text>
+    <text x="445" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">protocol</text>
+  </g>
+  <line x1="520" y1="145" x2="536" y2="145" stroke="#38e1ff" stroke-width="2.5"/>
+  <polygon points="536,145 524,139 524,151" fill="#38e1ff"/>
+
+  <!-- step 4 -->
+  <g>
+    <rect x="540" y="90" width="150" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="615" y="124" font-size="24" text-anchor="middle">📋</text>
+    <text x="615" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Traffic Inspection</text>
+    <text x="615" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">Packet details,</text>
+    <text x="615" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">handshakes, flows</text>
+  </g>
+  <line x1="690" y1="145" x2="706" y2="145" stroke="#38e1ff" stroke-width="2.5"/>
+  <polygon points="706,145 694,139 694,151" fill="#38e1ff"/>
+
+  <!-- step 5 -->
+  <g>
+    <rect x="710" y="90" width="150" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="785" y="124" font-size="24" text-anchor="middle">🧭</text>
+    <text x="785" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Nmap Host Discovery</text>
+    <text x="785" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">nmap -sn across</text>
+    <text x="785" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">the lab subnet</text>
+  </g>
+  <line x1="860" y1="145" x2="876" y2="145" stroke="#38e1ff" stroke-width="2.5"/>
+  <polygon points="876,145 864,139 864,151" fill="#38e1ff"/>
+
+  <!-- step 6 -->
+  <g>
+    <rect x="880" y="90" width="130" height="110" rx="12" fill="#0b1a30" stroke="#38e1ff" stroke-width="2"/>
+    <text x="945" y="124" font-size="24" text-anchor="middle">🧪</text>
+    <text x="945" y="156" fill="#eaf6ff" font-size="14" font-weight="600" text-anchor="middle">Port Analysis</text>
+    <text x="945" y="176" fill="#7f9bb8" font-size="11" text-anchor="middle">nmap -sV service</text>
+    <text x="945" y="192" fill="#7f9bb8" font-size="11" text-anchor="middle">detection</text>
+  </g>
+
+  <!-- summary bar -->
+  <rect x="30" y="250" width="980" height="90" rx="12" fill="#0b1a30" stroke="#1d3a5c"/>
+  <text x="520" y="288" fill="#c6d9ee" font-size="14.5" text-anchor="middle">Capture traffic in Wireshark → filter and inspect each protocol → confirm live hosts with Nmap → analyse exposed services</text>
+  <text x="520" y="314" fill="#7f9bb8" font-size="12.5" text-anchor="middle">Protocols: TCP · UDP · DNS · ARP · ICMP   |   Tools: Wireshark · Nmap   |   Environment: isolated private lab</text>
+  <text x="520" y="376" fill="#f0b64c" font-size="11" text-anchor="middle" font-family="Consolas, monospace">ILLUSTRATIVE WORKFLOW DIAGRAM — NOT A SCREENSHOT OR EXPERIMENTAL EVIDENCE</text>
+</svg>

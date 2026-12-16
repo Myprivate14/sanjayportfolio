@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1040" height="400" rx="10" fill="#0d0a20"/>
+  <text x="520" y="44" fill="#f0ecff" font-size="19" font-weight="700" text-anchor="middle">SP-02 Security Monitoring Workflow</text>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="30" y="96" width="170" height="112" rx="12" fill="#141031" stroke="#a99bff" stroke-width="2"/>
+    <text x="115" y="132" font-size="24" text-anchor="middle">🪟</text>
+    <text x="115" y="164" fill="#f0ecff" font-size="14" font-weight="600" text-anchor="middle">Windows Security Events</text>
+    <text x="115" y="186" fill="#9c92d6" font-size="11" text-anchor="middle">4624 / 4625 audit</text>
+    <text x="115" y="202" fill="#9c92d6" font-size="11" text-anchor="middle">events generated</text>
+  </g>
+  <line x1="200" y1="152" x2="222" y2="152" stroke="#a99bff" stroke-width="2.5"/>
+  <polygon points="222,152 210,146 210,158" fill="#a99bff"/>
+
+  <!-- step 2 -->
+  <g>
+    <rect x="222" y="96" width="170" height="112" rx="12" fill="#141031" stroke="#a99bff" stroke-width="2"/>
+    <text x="307" y="132" font-size="24" text-anchor="middle">🛡️</text>
+    <text x="307" y="164" fill="#f0ecff" font-size="14" font-weight="600" text-anchor="middle">Sysmon Logging</text>
+    <text x="307" y="186" fill="#9c92d6" font-size="11" text-anchor="middle">Process, network and</text>
+    <text x="307" y="202" fill="#9c92d6" font-size="11" text-anchor="middle">file activity recorded</text>
+  </g>
+  <line x1="392" y1="152" x2="414" y2="152" stroke="#a99bff" stroke-width="2.5"/>
+  <polygon points="414,152 402,146 402,158" fill="#a99bff"/>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="414" y="96" width="170" height="112" rx="12" fill="#141031" stroke="#a99bff" stroke-width="2"/>
+    <text x="499" y="132" font-size="24" text-anchor="middle">📥</text>
+    <text x="499" y="164" fill="#f0ecff" font-size="14" font-weight="600" text-anchor="middle">Event Collection</text>
+    <text x="499" y="186" fill="#9c92d6" font-size="11" text-anchor="middle">Event Viewer logs</text>
+    <text x="499" y="202" fill="#9c92d6" font-size="11" text-anchor="middle">forwarded to the SIEM</text>
+  </g>
+  <line x1="584" y1="152" x2="606" y2="152" stroke="#a99bff" stroke-width="2.5"/>
+  <polygon points="606,152 594,146 594,158" fill="#a99bff"/>
+
+  <!-- step 4 -->
+  <g>
+    <rect x="606" y="96" width="170" height="112" rx="12" fill="#141031" stroke="#a99bff" stroke-width="2"/>
+    <text x="691" y="132" font-size="24" text-anchor="middle">📊</text>
+    <text x="691" y="164" fill="#f0ecff" font-size="14" font-weight="600" text-anchor="middle">Splunk Indexing</text>
+    <text x="691" y="186" fill="#9c92d6" font-size="11" text-anchor="middle">Events indexed for</text>
+    <text x="691" y="202" fill="#9c92d6" font-size="11" text-anchor="middle">fast searching</text>
+  </g>
+  <line x1="776" y1="152" x2="798" y2="152" stroke="#a99bff" stroke-width="2.5"/>
+  <polygon points="798,152 786,146 786,158" fill="#a99bff"/>
+
+  <!-- step 5 -->
+  <g>
+    <rect x="798" y="96" width="210" height="112" rx="12" fill="#141031" stroke="#a99bff" stroke-width="2"/>
+    <text x="903" y="132" font-size="24" text-anchor="middle">🔍</text>
+    <text x="903" y="164" fill="#f0ecff" font-size="14" font-weight="600" text-anchor="middle">Search &amp; Analysis</text>
+    <text x="903" y="186" fill="#9c92d6" font-size="11" text-anchor="middle">SPL searches, timelines</text>
+    <text x="903" y="202" fill="#9c92d6" font-size="11" text-anchor="middle">and log review</text>
+  </g>
+
+  <!-- summary -->
+  <rect x="30" y="252" width="978" height="84" rx="12" fill="#141031" stroke="#342a66"/>
+  <text x="519" y="288" fill="#dcd6ff" font-size="14.5" text-anchor="middle">Audit policy &amp; Sysmon generate events → collected into Event Viewer → indexed by Splunk → searched and analysed</text>
+  <text x="519" y="314" fill="#9c92d6" font-size="12.5" text-anchor="middle">Tools: Windows Event Viewer · Sysmon · Splunk · PowerShell   |   Focus: Event IDs 4624 &amp; 4625</text>
+  <text x="519" y="372" fill="#f0b64c" font-size="11" text-anchor="middle" font-family="Consolas, monospace">ILLUSTRATIVE WORKFLOW DIAGRAM — NOT A SCREENSHOT OR EXPERIMENTAL EVIDENCE</text>
+</svg>

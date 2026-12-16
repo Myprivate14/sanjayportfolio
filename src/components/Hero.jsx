@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import NetworkTopology from './NetworkTopology.jsx'
 import { profile } from '../data/site.js'
@@ -54,8 +54,120 @@ function useTypewriter(titles, reduce) {
   return text
 }
 
+/* Particle-network canvas background — drifting dots joined by thin links
+ * when they get close (ported from the reference Networking-Website hero).
+ * Reduced motion renders a single static frame; the loop also pauses while
+ * the tab is hidden. Particle count is capped to keep the O(n²) link pass
+ * cheap on large screens. */
+function useParticleNetwork(canvasRef, reduce) {
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return undefined
+
+    let raf = 0
+    let w = 0
+    let h = 0
+    let particles = []
+
+    const COLOR = '56, 225, 255'
+    const LINK_DIST = 120
+
+    const init = () => {
+      const parent = canvas.parentElement
+      const rect = parent ? parent.getBoundingClientRect() : canvas.getBoundingClientRect()
+      w = canvas.width = Math.max(1, Math.floor(rect.width))
+      h = canvas.height = Math.max(1, Math.floor(rect.height))
+      const count = Math.min(Math.floor((w * h) / 16000), 70)
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 1.6 + 0.7,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.4 + 0.18
+      }))
+    }
+
+    const draw = (advance) => {
+      ctx.clearRect(0, 0, w, h)
+      if (advance) {
+        for (const p of particles) {
+          p.x += p.vx
+          p.y += p.vy
+          if (p.x < 0 || p.x > w) p.vx *= -1
+          if (p.y < 0 || p.y > h) p.vy *= -1
+        }
+      }
+      ctx.lineWidth = 0.6
+      for (let i = 0; i < particles.length; i += 1) {
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const a = particles[i]
+          const b = particles[j]
+          const dx = a.x - b.x
+          const dy = a.y - b.y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+          if (dist < LINK_DIST) {
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(b.x, b.y)
+            ctx.strokeStyle = `rgba(${COLOR}, ${0.13 * (1 - dist / LINK_DIST)})`
+            ctx.stroke()
+          }
+        }
+      }
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${COLOR}, ${p.a})`
+        ctx.fill()
+      }
+    }
+
+    const loop = () => {
+      draw(true)
+      raf = requestAnimationFrame(loop)
+    }
+    const start = () => {
+      if (!reduce && !raf) raf = requestAnimationFrame(loop)
+    }
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }
+
+    init()
+    if (reduce) {
+      draw(false) // static frame, no animation
+    } else {
+      start()
+    }
+
+    const onResize = () => {
+      init()
+      if (reduce) draw(false)
+    }
+    const onVisibility = () => {
+      if (document.hidden) stop()
+      else start()
+    }
+    window.addEventListener('resize', onResize)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      stop()
+      window.removeEventListener('resize', onResize)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [canvasRef, reduce])
+}
+
 export default function Hero() {
   const reduce = useReducedMotion()
+  const canvasRef = useRef(null)
+  useParticleNetwork(canvasRef, reduce)
   const typed = useTypewriter(TITLES, reduce)
 
   const container = {
@@ -73,6 +185,7 @@ export default function Hero() {
     <section id="home" className="hero" aria-label="Introduction">
       <div className="hero-bg" aria-hidden="true">
         <NetworkTopology />
+        <canvas ref={canvasRef} className="hero-particles" />
         <div className="hero-vignette" />
       </div>
 
@@ -93,7 +206,6 @@ export default function Hero() {
           <motion.h1 variants={item} className="hero-title">
             <span className="hero-name-capsule">
               {profile.name}
-              <span className="title-dot">.</span>
             </span>
           </motion.h1>
 
@@ -111,16 +223,29 @@ export default function Hero() {
             <a className="btn btn-primary" href="#networking-projects">
               My Projects <IconArrowRight width={17} height={17} />
             </a>
-            <button
-              type="button"
-              className="btn btn-outline"
-              disabled
-              aria-disabled="true"
-              title={profile.resume.note}
-            >
-              <IconDownload width={17} height={17} /> Resume
-              <span className="pending-pill">Pending</span>
-            </button>
+            {profile.resume.available ? (
+              <a
+                className="btn btn-outline"
+                href={`${import.meta.env.BASE_URL}${profile.resume.file}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={profile.resume.note}
+                aria-label="Open resume PDF in a new tab"
+              >
+                <IconDownload width={17} height={17} /> Resume
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-outline"
+                disabled
+                aria-disabled="true"
+                title={profile.resume.note}
+              >
+                <IconDownload width={17} height={17} /> Resume
+                <span className="pending-pill">Pending</span>
+              </button>
+            )}
             <a className="btn btn-ghost" href="#contact">
               Contact Me
             </a>

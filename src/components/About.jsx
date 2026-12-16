@@ -1,26 +1,31 @@
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { profile } from '../data/site.js'
-import { IconGraduation, IconMapPin, IconNetwork, IconTerminal } from './icons.jsx'
+import { GraduationCap, Network, Terminal, MapPin } from 'lucide-react'
+import { ICON_COLORS } from '../data/lucideIcons.js'
 
 const facts = [
   {
-    icon: IconGraduation,
+    icon: GraduationCap,
+    iconName: 'GraduationCap',
     label: 'Education',
     lines: [profile.education.degree, profile.education.university, `Graduated ${profile.education.graduation}`]
   },
   {
-    icon: IconNetwork,
+    icon: Network,
+    iconName: 'Network',
     label: 'Professional focus',
     lines: profile.focus
   },
   {
-    icon: IconTerminal,
+    icon: Terminal,
+    iconName: 'Terminal',
     label: 'Learning through',
     lines: profile.learningThrough
   },
   {
-    icon: IconMapPin,
+    icon: MapPin,
+    iconName: 'MapPin',
     label: 'Based in',
     lines: [profile.location]
   }
@@ -30,7 +35,7 @@ export default function About() {
   return (
     <section id="about" className="section" aria-label="About me">
       <div className="container">
-        <SectionHeader number="01 /" kicker="About" title="About me" />
+        <SectionHeader number="01 /" kicker="About" title="About me" center />
 
         <div className="about-grid">
           <Reveal>
@@ -39,7 +44,8 @@ export default function About() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
               <p className="about-note">
-                <IconNetwork width={14} height={14} aria-hidden="true" />
+                <Network width={14} height={14} aria-hidden="true" data-icon="Network"
+                  style={{ color: ICON_COLORS.Network }} />
                 Networking first · Cybersecurity as a supporting skill
               </p>
             </div>
@@ -50,7 +56,8 @@ export default function About() {
               {facts.map((f) => (
                 <div key={f.label} className="about-fact">
                   <span className="about-fact-icon" aria-hidden="true">
-                    <f.icon width={18} height={18} />
+                    <f.icon width={18} height={18} data-icon={f.iconName}
+                      style={{ color: ICON_COLORS[f.iconName] }} />
                   </span>
                   <div>
                     <dt>{f.label}</dt>

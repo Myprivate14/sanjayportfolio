@@ -1,9 +1,13 @@
 import { useCallback, useRef } from 'react'
 import TopologyPlaceholder from './TopologyPlaceholder.jsx'
-import { IconArrowRight, IconGithub } from './icons.jsx'
+import { IconGithub, IconEye } from './icons.jsx'
+import { networkingLevels } from '../data/projects.js'
+import TechSymbol from './TechSymbol.jsx'
 
-/* Project card: title on top → related points → technologies as buttons →
- * image placeholder → View Details below the image.
+const levelName = (n) => networkingLevels.find((l) => l.level === n)?.name || ''
+
+/* Project card (spec): number · title · difficulty level · status ·
+ * short technical description · technologies · View Details button.
  * Cursor spotlight is rAF-throttled and disabled for touch users. */
 export default function ProjectCard({ project, featured = false, onOpen }) {
   const cardRef = useRef(null)
@@ -31,35 +35,43 @@ export default function ProjectCard({ project, featured = false, onOpen }) {
   const shown = featured ? 5 : 4
   const extra = project.technologies.length - shown
   const hasRepo = Boolean(project.repo?.url)
-  const points = project.points || [project.summary]
+  const status =
+    project.status === 'completed'
+      ? { label: 'Completed', cls: 'status-completed' }
+      : project.status === 'planned'
+        ? { label: 'Planned', cls: 'status-planned' }
+        : null
 
   return (
     <article
       ref={cardRef}
-      className="card project-card spotlight"
+      className={`card project-card spotlight${project.status === 'completed' ? ' card-completed' : ''}`}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <h3 className="project-title-top">{project.title}</h3>
-
       <div className="project-card-top">
-        <span className={`badge${project.kind === 'cyber' || project.kind === 'academic' ? ' badge-muted' : ''}`}>
-          {project.kindLabel}
+        <span className="project-num" aria-label={`Project number ${project.index}`}>
+          {project.index}
         </span>
-        <span className="project-index">
-          {project.kind === 'networking' ? 'NP' : project.kind === 'cyber' ? 'SP' : 'AP'}-{project.index}
-        </span>
+        {status && <span className={`status-pill ${status.cls}`}>{status.label}</span>}
       </div>
 
-      <ul className="point-list">
-        {points.map((pt) => (
-          <li key={pt}>{pt}</li>
-        ))}
-      </ul>
+      <h3 className="project-title-top">{project.title}</h3>
+
+      {project.level ? (
+        <span className={`level-badge level-badge-l${project.level}`}>
+          LEVEL {project.level} · {levelName(project.level)}
+        </span>
+      ) : (
+        <span className="badge badge-muted">{project.kindLabel}</span>
+      )}
+
+      <p className="project-summary">{project.summary}</p>
 
       <div className="project-techs" aria-label="Technologies used">
         {project.technologies.slice(0, shown).map((t) => (
           <span key={t} className="btn-chip">
+            <TechSymbol tech={t} />
             {t}
           </span>
         ))}
@@ -70,26 +82,38 @@ export default function ProjectCard({ project, featured = false, onOpen }) {
         {project.image ? (
           <img
             src={project.image}
-            alt={`Topology screenshot for ${project.title}`}
+            alt={`Project visual for ${project.title}`}
             loading="lazy"
             decoding="async"
           />
+        ) : project.blankMedia ? (
+          /* Clean empty plate awaiting a real screenshot upload */
+          <div
+            className="project-media-blank"
+            role="img"
+            aria-label={`Media placeholder for ${project.title} — screenshot pending upload`}
+          >
+            <span className="media-blank-id">{project.kindLabel}</span>
+            <span className="media-blank-title">{project.title}</span>
+          </div>
         ) : (
           <TopologyPlaceholder seed={project.topologySeed || project.index.charCodeAt(0) * 7} />
         )}
       </div>
 
-      <div className="project-foot">
-        <button
-          type="button"
-          className="view-details-btn"
-          onClick={() => onOpen(project)}
-          aria-haspopup="dialog"
-          aria-label={`View details of ${project.title}`}
-        >
-          View Details <IconArrowRight width={15} height={15} aria-hidden="true" />
-        </button>
-        {hasRepo ? (
+      <button
+        type="button"
+        className="card-eye"
+        onClick={() => onOpen(project)}
+        aria-haspopup="dialog"
+        aria-label={`View details of ${project.title}`}
+      >
+        <IconEye width={16} height={16} aria-hidden="true" /> View Details
+      </button>
+
+      {/* Real repository link only — renders once a repo URL exists. */}
+      {hasRepo && (
+        <div className="project-foot">
           <a
             className="repo-link"
             href={project.repo.url}
@@ -99,12 +123,8 @@ export default function ProjectCard({ project, featured = false, onOpen }) {
           >
             <IconGithub width={14} height={14} aria-hidden="true" /> GitHub
           </a>
-        ) : (
-          <span className="repo-pending" title={project.repo?.note || 'GitHub repository link pending'}>
-            <IconGithub width={13} height={13} aria-hidden="true" /> GitHub — pending
-          </span>
-        )}
-      </div>
+        </div>
+      )}
     </article>
   )
 }

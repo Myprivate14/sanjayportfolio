@@ -23,8 +23,13 @@ export const profile = {
   },
   focus: ['Routing & Switching', 'NOC Operations', 'Network Troubleshooting', 'IT Infrastructure Support'],
   learningThrough: ['GNS3 labs', 'Cisco Packet Tracer', 'Wireshark packet analysis'],
-  // Resume stays disabled until a real PDF is provided — never fake a download.
-  resume: { available: false, file: null, note: 'Resume PDF pending — will be enabled once the final resume is added.' }
+  // Real resume PDF provided by Sanjay (public/Sanjay_Network_Engineer.pdf).
+  // The Hero button only renders as a link when available is true — never fake a download.
+  resume: {
+    available: true,
+    file: 'Sanjay_Network_Engineer.pdf',
+    note: 'Open the resume PDF in a new tab'
+  }
 }
 
 /* Primary navigation — flat list for the floating capsule nav.

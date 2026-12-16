@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" font-family="Segoe UI, system-ui, sans-serif">
+  <!-- window chrome -->
+  <rect width="1040" height="660" rx="10" fill="#0b1120"/>
+  <rect width="1040" height="34" rx="10" fill="#12253f"/>
+  <rect y="24" width="1040" height="10" fill="#12253f"/>
+  <circle cx="20" cy="17" r="5" fill="#ff5f57"/><circle cx="38" cy="17" r="5" fill="#febc2e"/><circle cx="56" cy="17" r="5" fill="#28c840"/>
+  <text x="520" y="22" fill="#9db8d4" font-size="13" text-anchor="middle">Wireshark · lab-capture.pcapng — Packet capture (isolated lab)</text>
+  <!-- menu -->
+  <rect y="34" width="1040" height="26" fill="#0e1c31"/>
+  <g font-size="12" fill="#c6d9ee">
+    <text x="14" y="52">File</text><text x="52" y="52">Edit</text><text x="92" y="52">View</text><text x="134" y="52">Go</text>
+    <text x="166" y="52">Capture</text><text x="228" y="52">Analyze</text><text x="292" y="52">Statistics</text>
+    <text x="364" y="52">Telephony</text><text x="436" y="52">Tools</text><text x="486" y="52">Help</text>
+  </g>
+  <!-- filter bar -->
+  <rect y="60" width="1040" height="34" fill="#0e1c31"/>
+  <rect x="14" y="67" width="700" height="20" rx="4" fill="#071426" stroke="#1d3a5c"/>
+  <text x="24" y="81" font-family="Consolas, monospace" font-size="12" fill="#38e1ff">arp || dns || icmp || tcp || udp</text>
+  <rect x="730" y="67" width="70" height="20" rx="4" fill="#17324f"/>
+  <text x="765" y="81" font-size="11" fill="#9db8d4" text-anchor="middle">Apply</text>
+
+  <!-- packet list header -->
+  <rect y="94" width="1040" height="24" fill="#12253f"/>
+  <g font-size="11" fill="#8fb3d6" font-weight="600">
+    <text x="12" y="110">No.</text><text x="64" y="110">Time</text><text x="150" y="110">Source</text>
+    <text x="290" y="110">Destination</text><text x="430" y="110">Protocol</text><text x="510" y="110">Length</text><text x="570" y="110">Info</text>
+  </g>
+
+  <!-- rows: (bg, texts) -->
+  <g font-family="Consolas, monospace" font-size="11.5">
+    <rect y="118" width="1040" height="24" fill="#241b0c"/>
+    <text x="12" y="134" fill="#e8d9b8">1</text><text x="64" y="134" fill="#e8d9b8">0.000000</text><text x="150" y="134" fill="#e8d9b8">192.168.1.10</text><text x="290" y="134" fill="#e8d9b8">192.168.1.1</text><text x="430" y="134" fill="#ffcf7a">ARP</text><text x="510" y="134" fill="#e8d9b8">42</text><text x="570" y="134" fill="#e8d9b8">Who has 192.168.1.1? Tell 192.168.1.10</text>
+
+    <rect y="142" width="1040" height="24" fill="#241b0c"/>
+    <text x="12" y="158" fill="#e8d9b8">2</text><text x="64" y="158" fill="#e8d9b8">0.000210</text><text x="150" y="158" fill="#e8d9b8">192.168.1.1</text><text x="290" y="158" fill="#e8d9b8">192.168.1.10</text><text x="430" y="158" fill="#ffcf7a">ARP</text><text x="510" y="158" fill="#e8d9b8">42</text><text x="570" y="158" fill="#e8d9b8">192.168.1.1 is at 00:1a:2b:3c:4d:5e</text>
+
+    <rect y="166" width="1040" height="24" fill="#0d1c33"/>
+    <text x="12" y="182" fill="#cfe3f7">3</text><text x="64" y="182" fill="#cfe3f7">0.001834</text><text x="150" y="182" fill="#cfe3f7">192.168.1.10</text><text x="290" y="182" fill="#cfe3f7">192.168.1.1</text><text x="430" y="182" fill="#7cc1ff">DNS</text><text x="510" y="182" fill="#cfe3f7">74</text><text x="570" y="182" fill="#cfe3f7">Standard query A update.lab.local</text>
+
+    <rect y="190" width="1040" height="24" fill="#0d1c33"/>
+    <text x="12" y="206" fill="#cfe3f7">4</text><text x="64" y="206" fill="#cfe3f7">0.002411</text><text x="150" y="206" fill="#cfe3f7">192.168.1.1</text><text x="290" y="206" fill="#cfe3f7">192.168.1.10</text><text x="430" y="206" fill="#7cc1ff">DNS</text><text x="510" y="206" fill="#cfe3f7">90</text><text x="570" y="206" fill="#cfe3f7">Standard query response A 192.168.1.20</text>
+
+    <rect y="214" width="1040" height="24" fill="#10240f"/>
+    <text x="12" y="230" fill="#c9f2c4">5</text><text x="64" y="230" fill="#c9f2c4">0.010115</text><text x="150" y="230" fill="#c9f2c4">192.168.1.10</text><text x="290" y="230" fill="#c9f2c4">192.168.1.20</text><text x="430" y="230" fill="#9be89b">TCP</text><text x="510" y="230" fill="#c9f2c4">74</text><text x="570" y="230" fill="#c9f2c4">[SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM</text>
+
+    <rect y="238" width="1040" height="24" fill="#10240f"/>
+    <text x="12" y="254" fill="#c9f2c4">6</text><text x="64" y="254" fill="#c9f2c4">0.010389</text><text x="150" y="254" fill="#c9f2c4">192.168.1.20</text><text x="290" y="254" fill="#c9f2c4">192.168.1.10</text><text x="430" y="254" fill="#9be89b">TCP</text><text x="510" y="254" fill="#c9f2c4">74</text><text x="570" y="254" fill="#c9f2c4">[SYN, ACK] Seq=0 Ack=1 Win=65535 Len=0</text>
+
+    <rect y="262" width="1040" height="24" fill="#10240f"/>
+    <text x="12" y="278" fill="#c9f2c4">7</text><text x="64" y="278" fill="#c9f2c4">0.010502</text><text x="150" y="278" fill="#c9f2c4">192.168.1.10</text><text x="290" y="278" fill="#c9f2c4">192.168.1.20</text><text x="430" y="278" fill="#9be89b">TCP</text><text x="510" y="278" fill="#c9f2c4">66</text><text x="570" y="278" fill="#c9f2c4">[ACK] Seq=1 Ack=1 Win=64240 Len=0</text>
+
+    <rect y="286" width="1040" height="24" fill="#2a1220"/>
+    <text x="12" y="302" fill="#f5cdd6">8</text><text x="64" y="302" fill="#f5cdd6">0.021774</text><text x="150" y="302" fill="#f5cdd6">192.168.1.10</text><text x="290" y="302" fill="#f5cdd6">192.168.1.1</text><text x="430" y="302" fill="#ff9db0">ICMP</text><text x="510" y="302" fill="#f5cdd6">98</text><text x="570" y="302" fill="#f5cdd6">Echo (ping) request  id=0x0001, seq=1/256</text>
+
+    <rect y="310" width="1040" height="24" fill="#2a1220"/>
+    <text x="12" y="326" fill="#f5cdd6">9</text><text x="64" y="326" fill="#f5cdd6">0.021902</text><text x="150" y="326" fill="#f5cdd6">192.168.1.1</text><text x="290" y="326" fill="#f5cdd6">192.168.1.10</text><text x="430" y="326" fill="#ff9db0">ICMP</text><text x="510" y="326" fill="#f5cdd6">98</text><text x="570" y="326" fill="#f5cdd6">Echo (ping) reply    id=0x0001, seq=1/256</text>
+
+    <rect y="334" width="1040" height="24" fill="#26220c"/>
+    <text x="12" y="350" fill="#efe6b8">10</text><text x="64" y="350" fill="#efe6b8">0.033240</text><text x="150" y="350" fill="#efe6b8">192.168.1.10</text><text x="290" y="350" fill="#efe6b8">192.168.1.1</text><text x="430" y="350" fill="#e8da7a">UDP</text><text x="510" y="350" fill="#efe6b8">310</text><text x="570" y="350" fill="#efe6b8">68 → 67 DHCP Discover  Transaction ID 0x3d1d</text>
+  </g>
+
+  <!-- packet details pane -->
+  <rect y="362" width="1040" height="3" fill="#1d3a5c"/>
+  <rect y="365" width="1040" height="270" fill="#0a1526"/>
+  <text x="14" y="388" font-size="12" font-weight="700" fill="#9db8d4">Packet 5 · Frame 74 bytes on wire · Ethernet II · IPv4 · TCP</text>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#c6d9ee">
+    <text x="24" y="412">▾ Frame 5: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 1</text>
+    <text x="44" y="434">   Interface id: 0 (Wi-Fi)</text>
+    <text x="44" y="456">   Arrival Time: Dec 16, 2026 11:02:14.000000000 IST</text>
+    <text x="24" y="482">▾ Ethernet II, Src: Tenda_3c:4d:5e (00:1a:2b:3c:4d:5e), Dst: Dell_ab:cd:ef (b8:27:eb:ab:cd:ef)</text>
+    <text x="24" y="508">▾ Internet Protocol Version 4, Src: 192.168.1.10, Dst: 192.168.1.20</text>
+    <text x="44" y="530">   Version: 4, Header Length: 20 bytes, TTL: 128, Protocol: TCP (6)</text>
+    <text x="24" y="556">▾ Transmission Control Protocol, Src Port: 52344, Dst Port: 80, Seq: 0, Ack: 0, Flags: SYN</text>
+    <text x="44" y="578">   Source Port: 52344, Destination Port: 80, Window: 64240, Options: MSS=1460, SACK_OK, TSval</text>
+    <text x="24" y="604" fill="#7f9bb8">[Expert Info (Chat): Connection setup request, SYN set]  [Severity: Note]</text>
+  </g>
+
+  <!-- status bar -->
+  <rect y="635" width="1040" height="25" fill="#12253f"/>
+  <text x="14" y="652" font-size="11" fill="#9db8d4">Capturing on Wi-Fi (192.168.1.10) · 10 packets displayed · isolated lab capture</text>
+  <text x="1026" y="652" font-size="11" fill="#f0b64c" text-anchor="end" font-family="Consolas, monospace">SIMULATED LAB VISUAL</text>
+</svg>

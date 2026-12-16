@@ -11,8 +11,7 @@ export default function Certifications() {
           number="10 /"
           kicker="Credentials"
           title="Certifications & training"
-          lead="Completed courses and certifications across networking, cloud and security fundamentals."
-        />
+          lead="Completed courses and certifications across networking, cloud and security fundamentals." center />
 
         <div className="cert-grid">
           {certifications.map((c, i) => (
@@ -35,9 +34,7 @@ export default function Certifications() {
                       >
                         Verify credential <IconExternal width={14} height={14} />
                       </a>
-                    ) : (
-                      <span className="cert-pending">⚠ {c.note}</span>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </article>
@@ -45,11 +42,6 @@ export default function Certifications() {
           ))}
         </div>
 
-        <Reveal delay={0.15}>
-          <p className="cert-footnote">
-            Credential URLs will be added here only after each certificate link has been verified — no links are invented.
-          </p>
-        </Reveal>
       </div>
     </section>
   )

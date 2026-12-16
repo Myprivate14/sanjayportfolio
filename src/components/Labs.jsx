@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Reveal from './Reveal.jsx'
+import Sym from './Sym.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { labs, labCategories, labStatuses } from '../data/labs.js'
+import LabModal from './LabModal.jsx'
+import { IconArrowUpRight } from './icons.jsx'
 
 const FILTERS = ['All', ...labCategories]
 
 export default function Labs() {
   const [filter, setFilter] = useState('All')
+  const [activeLab, setActiveLab] = useState(null)
   const reduce = useReducedMotion()
 
   const visible = useMemo(
@@ -27,10 +31,11 @@ export default function Labs() {
     <section id="labs" className="section" aria-label="Hands-on labs">
       <div className="container">
         <SectionHeader
-          number="05 /"
+          number="06 /"
           kicker="Practice"
           title="Hands-on labs"
           lead="A filterable log of lab practice — each entry carries an honest status of where it stands today."
+          center
         />
 
         <Reveal>
@@ -83,13 +88,34 @@ export default function Labs() {
                 >
                   <article className="card lab-card">
                     <div className="lab-card-top">
-                      <div>
-                        <h3>{lab.title}</h3>
-                        <p className="lab-cat">{lab.category}</p>
-                      </div>
+                      <span className="lab-emoji" aria-hidden="true">
+                        <Sym value={lab.emoji} size={22} />
+                      </span>
+                      <span className="lab-cat-badge">{lab.category}</span>
+                    </div>
+                    <h3>{lab.title}</h3>
+                    <div className="lab-tool-chips" aria-label="Tools used">
+                      {lab.tools.map((t) => (
+                        <span key={t} className="btn-chip">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="lab-meta">
+                      <span className="lab-acts">
+                        <span aria-hidden="true">🧪</span> {lab.points.length} key activities
+                      </span>
                       <span className={`status-pill ${status.className}`}>{status.label}</span>
                     </div>
-                    <p className="lab-tools">{lab.tools.join(' · ')}</p>
+                    <button
+                      type="button"
+                      className="lab-open"
+                      onClick={() => setActiveLab(lab)}
+                      aria-haspopup="dialog"
+                      aria-label={`View details of ${lab.title}`}
+                    >
+                      View Lab Details <IconArrowUpRight width={14} height={14} aria-hidden="true" />
+                    </button>
                   </article>
                 </motion.li>
               )
@@ -101,6 +127,8 @@ export default function Labs() {
           Showing {visible.length} of {labs.length} labs{filter !== 'All' ? ` — filtered by “${filter}”` : ''}
         </p>
       </div>
+
+      <LabModal lab={activeLab} onClose={() => setActiveLab(null)} />
     </section>
   )
 }

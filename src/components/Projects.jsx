@@ -1,18 +1,19 @@
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import ProjectCard from './ProjectCard.jsx'
-import { networkingProjects, cybersecurityProjects, academicProjects } from '../data/projects.js'
+import AcademicCard from './AcademicCard.jsx'
+import { networkingProjects, cybersecurityProjects, academicProjects, networkingLevels } from '../data/projects.js'
 import { publications } from '../data/publications.js'
 
 function ProjectSection({ id, number, kicker, title, description, projects, featured, onOpen }) {
   return (
     <section id={id} className={`section projects-section${featured ? ' projects-featured' : ''}`} aria-label={title}>
       <div className="container">
-        <SectionHeader number={number} kicker={kicker} title={title} description={description} />
+        <SectionHeader number={number} kicker={kicker} title={title} description={description} center />
         <div className={`projects-grid${featured ? ' projects-grid-featured' : ''}`}>
           {projects.map((project, i) => (
             <Reveal key={project.id} delay={(i % 2) * 0.1}>
-              <ProjectCard project={project} featured={featured} onOpen={onOpen} />
+              <ProjectCard project={project} featured={featured} onOpen={(p) => onOpen(p, projects)} />
             </Reveal>
           ))}
         </div>
@@ -22,17 +23,52 @@ function ProjectSection({ id, number, kicker, title, description, projects, feat
 }
 
 export function NetworkingProjects({ onOpen }) {
+  /* Exactly19 projects in the mandated sequence: four level groups for the
+   * ten completed projects, then the further nine after them. */
+  const groups = [
+    ...networkingLevels.map((l) => ({
+      key: `level-${l.level}`,
+      tag: `LEVEL ${l.level}`,
+      name: l.name,
+      further: false,
+      projects: networkingProjects.filter((p) => p.level === l.level)
+    })),
+    {
+      key: 'further',
+      tag: 'PROJECTS 11 – 19',
+      name: 'Further Networking Projects',
+      further: true,
+      projects: networkingProjects.filter((p) => p.level === null)
+    }
+  ]
+
   return (
-    <ProjectSection
-      id="networking-projects"
-      number="03 /"
-      kicker="Primary Work"
-      title="Networking Projects"
-      description="Hands-on lab topologies built in GNS3 and Cisco Packet Tracer, backed by practical verification with Ping, Traceroute and Wireshark."
-      projects={networkingProjects}
-      featured
-      onOpen={onOpen}
-    />
+    <section id="networking-projects" className="section projects-section projects-featured" aria-label="Networking Projects">
+      <div className="container">
+        <SectionHeader
+          number="03 /"
+          kicker="Primary Work"
+          title="Networking Projects"
+          description="Nineteen projects arranged from networking foundations through to service-provider and enterprise architecture — the first ten completed, the rest planned next."
+          center
+        />
+        {groups.map((g) => (
+          <div key={g.key} className={`level-group${g.further ? ' level-group-further' : ''}`}>
+            <h3 className="level-head">
+              <span className={`level-tag${g.further ? ' level-tag-further' : ''}`}>{g.tag}</span>
+              <span className="level-name">{g.name}</span>
+            </h3>
+            <div className="projects-grid projects-grid-featured">
+              {g.projects.map((project, i) => (
+                <Reveal key={project.id} delay={(i % 2) * 0.1}>
+                  <ProjectCard project={project} featured onOpen={(p) => onOpen(p, networkingProjects)} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -113,11 +149,10 @@ export function ResearchPublications() {
     <section id="research" className="section research-section" aria-label="Research and Publications">
       <div className="container">
         <SectionHeader
-          number="06 /"
+          number="07 /"
           kicker="Research"
           title="Research & Publications"
-          description="Two completed research papers in fake news and deepfake detection, plus ongoing OSINT research — each with the techniques used and current status."
-        />
+          description="Two completed research papers in fake news and deepfake detection, plus ongoing OSINT research — each with the techniques used and current status." center />
         <div className="publications-list">
           {publications.map((paper, i) => (
             <PublicationEntry key={paper.id} paper={paper} index={i} />
@@ -129,15 +164,26 @@ export function ResearchPublications() {
 }
 
 export function AcademicProjects({ onOpen }) {
+  /* Two completed AI research projects — distinct identities:
+   * 📰 Fake News (cyan) then 🎭 Deepfake (violet). */
   return (
-    <ProjectSection
-      id="academic-projects"
-      number="07 /"
-      kicker="University"
-      title="Academic Projects"
-      description="Applied machine learning work completed during my B.Tech Computer Science & Engineering programme."
-      projects={academicProjects}
-      onOpen={onOpen}
-    />
+    <section id="academic-projects" className="section projects-section" aria-label="Academic Projects">
+      <div className="container">
+        <SectionHeader
+          number="05 /"
+          kicker="University"
+          title="Academic Projects"
+          description="Applied machine learning work completed during my B.Tech Computer Science & Engineering programme."
+          center
+        />
+        <div className="acad-grid">
+          {academicProjects.map((project, i) => (
+            <Reveal key={project.id} delay={i * 0.1}>
+              <AcademicCard project={project} onOpen={(p) => onOpen(p, academicProjects)} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
