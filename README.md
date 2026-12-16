@@ -7,7 +7,7 @@
 [![Live Website](https://img.shields.io/badge/🌐_Live-Website-0a8fb0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
 [![CI Deploy](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
-[![Tests](https://img.shields.io/badge/Tests-85%2F85-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
+[![Tests](https://img.shields.io/badge/Tests-184%2F184-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
 
 <br/>
 
@@ -51,7 +51,9 @@
 | 🌗 **Light / dark theme** | Sun toggle in the navbar, full light palette, choice persisted in `localStorage`, no flash on reload |
 | ✨ **Cursor spotlight cards** | `requestAnimationFrame`-throttled cyan glow follows the pointer across project cards (off for touch) |
 | 🔬 **Honest research section** | Editorial layout for publications with configurable status — nothing faked, pending fields stay pending |
-| 🧪 **85 automated checks** | Playwright suite covering navigation, modal, filters, themes, accessibility and 3 viewports |
+| 🧩 **Real symbol system** | Official brand logos (Wireshark, Cisco, Python, TensorFlow…) + colored `lucide-react` concept icons — one shared pipeline for projects · labs · skills |
+| ↔️ **Single-line laser dividers** | One 1px beam between sections — brightest at centre, shine gradually reduces toward both edges |
+| 🧪 **184 automated checks** | Playwright suite covering navigation, modals, galleries, symbols, themes, accessibility and 3 viewports |
 | ♿ **Accessible by default** | Keyboard focus rings, reduced-motion fallbacks, ARIA labels, skip link, no hover-only content |
 
 ---
@@ -60,18 +62,18 @@
 
 | # | Section | Notes |
 | :-: | --- | --- |
-| 01 | 🏠 Home | Name capsule, greeting, typewriter roles, 3 actions |
-| 02 | 👤 About | Two-column: introduction + education / focus facts |
-| 03 | 🛠 Skills | Easy-to-scan categories, no fake percentages |
-| 04 | 🔌 Networking Projects | **Primary** — 4 GNS3 projects, 2-column spotlight cards |
-| 05 | 🛡 Cybersecurity Projects | Secondary — 2 lab projects |
+| — | 🏠 Home | Name capsule, greeting, typewriter roles, 3 actions |
+| 01 | 👤 About | Two-column: introduction + education / focus facts (colored lucide symbols) |
+| 02 | 🛠 Skills | Easy-to-scan categories, per-skill symbols, no fake percentages |
+| 03 | 🔌 Networking Projects | **Primary** — 19 projects, 2-column spotlight cards, gallery modals |
+| 04 | 🛡 Cybersecurity Projects | Secondary — 2 lab projects |
+| 05 | 🎓 Academic Projects | B.Tech coursework projects with honestly reported metrics |
 | 06 | 🧪 Hands-on Labs | 12 consolidated labs, honest statuses, category filters |
 | 07 | 🔬 Research & Publications | 2 completed papers + 1 ongoing OSINT research |
-| 08 | 🎓 Academic Projects | B.Tech coursework projects |
-| 09 | 🧑‍💼 Training | Tungabhadra Networks — 45 days |
-| 10 | 🤝 Volunteer | Cybercrime Research & Awareness Volunteer (Jan–Aug 2026) |
-| 11 | 🏅 Certifications | 6 entries, links render only when verified |
-| 12 | ✉️ Contact | Email, copy-to-clipboard, GitHub, LinkedIn |
+| 08 | 🧑‍💼 Training | Tungabhadra Networks — 45 days |
+| 09 | 🤝 Volunteer | Cybercrime Research & Awareness Volunteer (Jan–Aug 2026) |
+| 10 | 🏅 Certifications | 6 entries, links render only when verified |
+| 11 | ✉️ Contact | Email, copy-to-clipboard, GitHub, LinkedIn |
 
 ---
 
@@ -83,6 +85,7 @@
 | Build | **Vite 5** | Instant dev server, fast production builds (~2.2 s) |
 | Language | **JavaScript (ES2019)** | No unnecessary toolchain |
 | Animation | **Framer Motion 11** | `layoutId` nav indicator, reveals, modal transitions |
+| Symbols | **lucide-react + official brand SVGs** | Colored concept icons (category palette) + 13 real tool logos via CSS masks |
 | Styling | **Hand-written CSS** | Design tokens + light theme, zero CSS-framework weight |
 | Topology art | **Inline SVG + CSS** | No Three.js, no WebGL — smooth on low-end devices |
 | CI/CD | **GitHub Actions** | Builds `dist/` and deploys to Pages on every push |
@@ -97,7 +100,7 @@ cd sanjayportfolio
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # production bundle → dist/
-python3 tests/interaction_test.py   # 85-check suite (dev server must run)
+python3 tests/interaction_test.py   # 184-check suite (dev server must run)
 ```
 
 ---
@@ -109,14 +112,25 @@ sanjayportfolio/
 ├── .github/workflows/deploy.yml   # build + GitHub Pages deploy
 ├── index.html                     # meta, fonts, no-flash theme script
 ├── src/
-│   ├── components/                # Navbar, Hero, sections, modal, icons
+│   ├── components/                # Navbar, Hero, sections, modals, icons
+│   │   ├── TechSymbol.jsx         #    chip symbol: logo → lucide → emoji
+│   │   ├── Sym.jsx                #    section/lab marker renderer
+│   │   ├── LabModal.jsx           #    lab detail dialog
+│   │   └── WorkflowDiagram.jsx    #    academic workflow figures
 │   ├── data/                      # ← ALL content lives here (edit these)
 │   │   ├── site.js                #    profile, email, navigation
 │   │   ├── projects.js            #    networking / cyber / academic
+│   │   ├── projectDetails.js      #    modal content per project
+│   │   ├── academicDetails.js     #    academic modal content
 │   │   ├── labs.js                #    12 labs + honest statuses
 │   │   ├── publications.js        #    research entries, pending fields
 │   │   ├── skills.js              #    skill groups
-│   │   └── experience.js          #    training, volunteer, certifications
+│   │   ├── experience.js          #    training, volunteer, certifications
+│   │   ├── lucideIcons.js         #    concept → lucide icon + color palette
+│   │   ├── techLogos.js           #    official brand logo map (CSS masks)
+│   │   └── techSymbols.js         #    emoji fallback for unmapped terms
+│   ├── public/images/tech/        #    13 official tool logo SVGs
+│   ├── public/Sanjay_Network_Engineer.pdf  # resume
 │   ├── assets/shield.webp         # torn-corner artwork (60 KB)
 │   ├── styles/                    # tokens + component CSS, light theme
 │   └── lib/rand.js                # seeded randomness for topology art
@@ -135,6 +149,7 @@ sanjayportfolio/
 | Publications & research status | `src/data/publications.js` |
 | Training / volunteer / certifications | `src/data/experience.js` |
 | Skill categories | `src/data/skills.js` |
+| Tool logos / concept icons | `src/data/techLogos.js` · `lucideIcons.js` · `techSymbols.js` |
 | Theme colours / design tokens | `src/styles/base.css` |
 
 > 💡 **One rule:** personal info never gets scattered across components — the data files are the single source of truth.
@@ -143,7 +158,7 @@ sanjayportfolio/
 
 ## ✅ Testing
 
-[![Tests](https://img.shields.io/badge/Checks-85%2F85-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#-testing)
+[![Tests](https://img.shields.io/badge/Checks-184%2F184-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#-testing)
 [![Build](https://img.shields.io/badge/Production_Build-Passing-brightgreen?style=flat-square&logo=vite&logoColor=white)](#-testing)
 
 ```bash
@@ -157,6 +172,7 @@ python3 tests/interaction_test.py
 | Sections | Lab filters (12 total), research badges, section order 01–12 |
 | Theming | Dark → light → dark, token swap, `localStorage` persistence |
 | Responsive | 1440 / 820 / 390 px — zero horizontal overflow, cards stack, modal fits |
+| Symbols | Official logos vs lucide vs emoji, lab markers, colored icons, laser divider, academic revert |
 | Content | New email present, old email absent, volunteer & research text verbatim |
 
 ---
@@ -197,7 +213,7 @@ Honest placeholders — rendered only when real data exists:
 
 | Item | Status |
 | --- | --- |
-| 📄 Resume PDF | Button disabled until the final file is added |
+| 📄 Resume PDF | ✅ Added — `public/Sanjay_Network_Engineer.pdf`, wired to every resume button |
 | 🖼 Real GNS3 topology screenshots | `image` field is `null` — drop in a path to replace placeholders |
 | 📑 Paper PDFs / DOI / venue | Publications show *pending* states until confirmed |
 | 🔗 Certificate credential URLs | Links appear only when verified |
