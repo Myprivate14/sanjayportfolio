@@ -52,11 +52,11 @@ export default function Contact() {
               {profile.resume.available && (
                 <a
                   className="btn btn-outline contact-resume-btn"
-                  href={`${import.meta.env.BASE_URL}${profile.resume.file}`}
+                  href={`${import.meta.env.BASE_URL}${profile.resume.page || profile.resume.file}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={profile.resume.note}
-                  aria-label="Download resume PDF"
+                  aria-label="Open resume in a new tab"
                 >
                   <IconDownload width={17} height={17} /> Download Resume
                 </a>

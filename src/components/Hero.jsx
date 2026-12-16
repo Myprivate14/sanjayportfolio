@@ -226,11 +226,11 @@ export default function Hero() {
             {profile.resume.available ? (
               <a
                 className="btn btn-outline"
-                href={`${import.meta.env.BASE_URL}${profile.resume.file}`}
+                href={`${import.meta.env.BASE_URL}${profile.resume.page || profile.resume.file}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={profile.resume.note}
-                aria-label="Open resume PDF in a new tab"
+                aria-label="Open resume in a new tab"
               >
                 <IconDownload width={17} height={17} /> Resume
               </a>

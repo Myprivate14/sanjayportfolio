@@ -356,12 +356,20 @@ with sync_playwright() as p:
     check('hero name normal size (<=50px)', name_fs <= 50, f'{name_fs}px')
     resume_links = page.locator('.hero-actions a', has_text='Resume')
     resume_href = resume_links.first.get_attribute('href') or '' if resume_links.count() else ''
-    check('resume button links the real PDF (no pending pill)',
+    check('resume button opens the resume viewer page (no pending pill)',
           resume_links.count() == 1
-          and resume_href.endswith('Sanjay_Network_Engineer.pdf')
+          and resume_href.endswith('resume/index.html')
           and page.locator('.hero-actions button[disabled]').count() == 0
           and page.locator('.hero-actions .pending-pill').count() == 0,
           resume_href)
+    rp = page.request.get(BASE + 'resume/index.html')
+    rp_text = rp.text() if rp.status == 200 else ''
+    check('resume page: paper favicon + Sanjay Kumar Resume title',
+          rp.status == 200
+          and 'Sanjay Kumar Resume' in rp_text
+          and 'favicon.svg' in rp_text
+          and 'Sanjay_Network_Engineer.pdf' in rp_text,
+          f'status={rp.status}')
 
     # Torn-paper shield corner
     check('torn shield corner present', page.locator('.hero-tear').count() == 1)
@@ -408,7 +416,7 @@ with sync_playwright() as p:
           li_btn.get_attribute('href') if li_btn.count() else '')
     check('Download Resume button with download symbol',
           resume_btn.count() == 1
-          and (resume_btn.get_attribute('href') or '').endswith('Sanjay_Network_Engineer.pdf')
+          and (resume_btn.get_attribute('href') or '').endswith('resume/index.html')
           and resume_btn.locator('svg').count() >= 1
           and resume_btn.get_attribute('target') == '_blank',
           resume_btn.get_attribute('href') if resume_btn.count() else '')

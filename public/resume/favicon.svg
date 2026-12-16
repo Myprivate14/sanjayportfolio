@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#071021"/>
+  <!-- sheet of paper -->
+  <path d="M20 11 h15.5 L45 20.5 V50 a4 4 0 0 1 -4 4 H20 a4 4 0 0 1 -4 -4 V15 a4 4 0 0 1 4 -4 z" fill="#f4f7fb"/>
+  <!-- folded corner -->
+  <path d="M35.5 11 L45 20.5 H35.5 z" fill="#c7d3e0"/>
+  <!-- text lines -->
+  <rect x="22" y="29" width="16" height="3" rx="1.5" fill="#0a8fb0"/>
+  <rect x="22" y="36.5" width="19" height="2.6" rx="1.3" fill="#9fb4c8"/>
+  <rect x="22" y="43" width="13" height="2.6" rx="1.3" fill="#9fb4c8"/>
+</svg>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sanjay Kumar Resume</title>
+  <meta name="description" content="Resume of Sanjay Kumar — Network Engineer." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #071021;
+      color: #e8eef7;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    /* PDF fills the tab when the browser can render it… */
+    object.viewer {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      border: 0;
+      background: #071021;
+    }
+    /* …otherwise the browser shows this fallback content automatically. */
+    .fallback {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+      padding: 2rem;
+    }
+    .fallback a {
+      color: #38e1ff;
+      border: 1px solid rgba(56, 225, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <object class="viewer" type="application/pdf" data="../Sanjay_Network_Engineer.pdf" aria-label="Sanjay Kumar Resume">
+    <div class="fallback">
+      <p>Your browser cannot display the resume inline.</p>
+      <a href="../Sanjay_Network_Engineer.pdf" target="_blank" rel="noopener noreferrer">Open Sanjay Kumar Resume (PDF)</a>
+    </div>
+  </object>
+</body>
+</html>

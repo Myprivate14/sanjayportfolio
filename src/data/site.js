@@ -24,11 +24,14 @@ export const profile = {
   focus: ['Routing & Switching', 'NOC Operations', 'Network Troubleshooting', 'IT Infrastructure Support'],
   learningThrough: ['GNS3 labs', 'Cisco Packet Tracer', 'Wireshark packet analysis'],
   // Real resume PDF provided by Sanjay (public/Sanjay_Network_Engineer.pdf).
+  // Buttons open public/resume/ — a viewer page with its own paper favicon and
+  // 'Sanjay Kumar Resume' tab title; the PDF is embedded inside it.
   // The Hero button only renders as a link when available is true — never fake a download.
   resume: {
     available: true,
     file: 'Sanjay_Network_Engineer.pdf',
-    note: 'Open the resume PDF in a new tab'
+    page: 'resume/index.html',
+    note: 'Open the resume in a new tab'
   }
 }
 
