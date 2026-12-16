@@ -7,7 +7,7 @@
 [![Live Website](https://img.shields.io/badge/🌐_Live-Website-0a8fb0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
 [![CI Deploy](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Myprivate14/sanjayportfolio/actions/workflows/deploy.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://myprivate14.github.io/sanjayportfolio/)
-[![Tests](https://img.shields.io/badge/Tests-184%2F184-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
+[![Tests](https://img.shields.io/badge/Tests-186%2F186-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
 
 <br/>
 
@@ -53,7 +53,7 @@
 | 🔬 **Honest research section** | Editorial layout for publications with configurable status — nothing faked, pending fields stay pending |
 | 🧩 **Real symbol system** | Official brand logos (Wireshark, Cisco, Python, TensorFlow…) + colored `lucide-react` concept icons — one shared pipeline for projects · labs · skills |
 | ↔️ **Single-line laser dividers** | One 1px beam between sections — brightest at centre, shine gradually reduces toward both edges |
-| 🧪 **184 automated checks** | Playwright suite covering navigation, modals, galleries, symbols, themes, accessibility and 3 viewports |
+| 🧪 **186 automated checks** | Playwright suite covering navigation, modals, galleries, symbols, themes, accessibility and 3 viewports |
 | ♿ **Accessible by default** | Keyboard focus rings, reduced-motion fallbacks, ARIA labels, skip link, no hover-only content |
 
 ---
@@ -100,7 +100,7 @@ cd sanjayportfolio
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # production bundle → dist/
-python3 tests/interaction_test.py   # 184-check suite (dev server must run)
+python3 tests/interaction_test.py   # 186-check suite (dev server must run)
 ```
 
 ---
@@ -111,6 +111,12 @@ python3 tests/interaction_test.py   # 184-check suite (dev server must run)
 sanjayportfolio/
 ├── .github/workflows/deploy.yml   # build + GitHub Pages deploy
 ├── index.html                     # meta, fonts, no-flash theme script
+├── public/
+│   ├── images/tech/               #    13 official tool logo SVGs
+│   ├── resume/
+│   │   ├── index.html             #    resume viewer — "Sanjay Kumar Resume" tab
+│   │   └── favicon.svg            #    paper-document tab icon
+│   └── Sanjay_Network_Engineer.pdf  # resume PDF (title metadata set)
 ├── src/
 │   ├── components/                # Navbar, Hero, sections, modals, icons
 │   │   ├── TechSymbol.jsx         #    chip symbol: logo → lucide → emoji
@@ -129,8 +135,6 @@ sanjayportfolio/
 │   │   ├── lucideIcons.js         #    concept → lucide icon + color palette
 │   │   ├── techLogos.js           #    official brand logo map (CSS masks)
 │   │   └── techSymbols.js         #    emoji fallback for unmapped terms
-│   ├── public/images/tech/        #    13 official tool logo SVGs
-│   ├── public/Sanjay_Network_Engineer.pdf  # resume
 │   ├── assets/shield.webp         # torn-corner artwork (60 KB)
 │   ├── styles/                    # tokens + component CSS, light theme
 │   └── lib/rand.js                # seeded randomness for topology art
@@ -158,7 +162,7 @@ sanjayportfolio/
 
 ## ✅ Testing
 
-[![Tests](https://img.shields.io/badge/Checks-184%2F184-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#-testing)
+[![Tests](https://img.shields.io/badge/Checks-186%2F186-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#-testing)
 [![Build](https://img.shields.io/badge/Production_Build-Passing-brightgreen?style=flat-square&logo=vite&logoColor=white)](#-testing)
 
 ```bash
@@ -173,6 +177,7 @@ python3 tests/interaction_test.py
 | Theming | Dark → light → dark, token swap, `localStorage` persistence |
 | Responsive | 1440 / 820 / 390 px — zero horizontal overflow, cards stack, modal fits |
 | Symbols | Official logos vs lucide vs emoji, lab markers, colored icons, laser divider, academic revert |
+| Resume | Buttons open the viewer page; paper favicon, exact tab title, PDF title metadata |
 | Content | New email present, old email absent, volunteer & research text verbatim |
 
 ---
@@ -213,7 +218,7 @@ Honest placeholders — rendered only when real data exists:
 
 | Item | Status |
 | --- | --- |
-| 📄 Resume PDF | ✅ Added — `public/Sanjay_Network_Engineer.pdf`, wired to every resume button |
+| 📄 Resume PDF | ✅ Live — buttons open `public/resume/` viewer (paper favicon + "Sanjay Kumar Resume" tab) with the real PDF embedded |
 | 🖼 Real GNS3 topology screenshots | `image` field is `null` — drop in a path to replace placeholders |
 | 📑 Paper PDFs / DOI / venue | Publications show *pending* states until confirmed |
 | 🔗 Certificate credential URLs | Links appear only when verified |
